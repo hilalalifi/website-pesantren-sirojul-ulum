@@ -75,7 +75,7 @@ var CFG = {
     instagram: 'https://www.instagram.com/ppsirojululumassarqowi/',
     tiktok: 'https://www.tiktok.com/@ppsirojululumassarqowi'
   },
-  mapsEmbed: 'https://www.google.com/maps?q=Sonokembang%2C+Sepanjang%2C+Gondanglegi%2C+Kabupaten+Malang%2C+Jawa+Timur+65174&output=embed',
+  mapsEmbed: 'https://www.google.com/maps?q=Pondok%20Pesantren%20Sirojul%20Ulum%20As-Sarqowi%2C%20Sonokembang%2C%20Sepanjang%2C%20Gondanglegi%2C%20Kabupaten%20Malang%2C%20Jawa%20Timur%2065174&output=embed',
   logoUrl: ASSETS.logo,
   heroUrl: ASSETS.hero,
   pengasuhUrl: ASSETS.pengasuh,
