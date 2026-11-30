@@ -61,7 +61,7 @@ function tutupModal(id){ $(id).classList.add('hidden'); document.body.style.over
 (function isiDrawer(){
   var tautan = [
     ['Beranda','beranda'], ['Profil','profil'], ['Pendidikan','pendidikan'],
-    ['Kesantrian','kesantrian'], ['PSB (Pendaftaran)','psb'],
+    ['Kesantrian','kesantrian'],
     ['Informasi','informasi'], ['Galeri','galeri'], ['Alumni','alumni'], ['Kontak & Donasi','kontak']
   ];
   $('drawer-links').innerHTML = tautan.map(function(t){
