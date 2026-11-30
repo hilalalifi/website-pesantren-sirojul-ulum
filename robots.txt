@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://assarqowi.ponpes.id/sitemap.xml
