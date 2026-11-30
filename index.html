@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/site-assets/logo/logo-pesantren-sirojul-ulum-as-sarqowi.jpg">
+<meta name="description" content="Pondok Pesantren Sirojul Ulum As-Sarqowi, Gondanglegi, Malang — mencetak generasi tafaqquh fiddin, berakhlakul karimah, dan berwawasan luas.">
+<title>Pondok Pesantren Sirojul Ulum As-Sarqowi — Pondok Pesantren di Gondanglegi, Malang</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { zamrud: '#0F4C3A', zamrudtua: '#0A3528', emas: '#C59B27', gading: '#FAF9F6', teks: '#1E293B' },
+    fontFamily: { judul: ['"Playfair Display"','Georgia','serif'], isi: ['"Plus Jakarta Sans"','system-ui','sans-serif'], arab: ['Amiri','"Noto Naskh Arabic"','serif'] }
+  } } };
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  :root{
+    --hijau:#0F4C3A; --hijau-tua:#0A3528; --emas:#C59B27; --emas-muda:#E7C766;
+    --gading:#FAF9F6; --teks:#1E293B; --muted:#64748B; --garis:#E7E5E0;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--gading);color:var(--teks)}
+  h1,h2,h3,.font-judul{font-family:'Playfair Display',Georgia,serif}
+  .font-arab{font-family:'Amiri','Noto Naskh Arabic',serif}
+  .bg-hijau{background-color:var(--hijau)}
+  .bg-hijau-tua{background-color:var(--hijau-tua)}
+  .text-hijau{color:var(--hijau)}
+  .text-emas{color:var(--emas)}
+  .bg-emas{background-color:var(--emas)}
+  .border-emas{border-color:var(--emas)}
+  .btn-emas{background:var(--emas);color:#fff;transition:.2s}
+  .btn-emas:hover{background:#A98520;transform:translateY(-1px)}
+  .btn-outline-putih{border:1.5px solid rgba(255,255,255,.85);color:#fff;transition:.2s}
+  .btn-outline-putih:hover{background:rgba(255,255,255,.14)}
+  .garis-emas{width:64px;height:4px;background:var(--emas);border-radius:99px}
+  .kartu{background:#fff;border:1px solid var(--garis);border-radius:1rem;overflow:hidden;transition:transform .25s,box-shadow .25s}
+  .kartu:hover{transform:translateY(-4px);box-shadow:0 14px 30px -12px rgba(15,76,58,.25)}
+  .nav-link{position:relative;padding:.35rem 0;color:#334155;font-weight:600;font-size:.92rem}
+  .nav-link:hover,.nav-link.aktif{color:var(--hijau)}
+  .nav-link.aktif::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;background:var(--emas);border-radius:99px}
+  .dropdown{position:relative}
+  .dropdown-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:230px;background:#fff;border:1px solid var(--garis);border-radius:.85rem;box-shadow:0 18px 40px -18px rgba(15,76,58,.35);padding:.5rem;z-index:60}
+  .dropdown:hover .dropdown-menu{display:block}
+  .dropdown-menu a{display:block;padding:.55rem .8rem;border-radius:.6rem;font-size:.9rem;font-weight:600;color:#334155}
+  .dropdown-menu a:hover{background:#F1EFE9;color:var(--hijau)}
+  .tab-btn{padding:.55rem 1rem;border-radius:99px;font-weight:700;font-size:.88rem;color:var(--muted);border:1.5px solid var(--garis);background:#fff;white-space:nowrap}
+  .tab-btn.aktif{background:var(--hijau);color:#fff;border-color:var(--hijau)}
+  .chip{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.02em;padding:.2rem .6rem;border-radius:99px}
+  .chip-berita{background:#FEF3C7;color:#92400E}
+  .chip-kajian{background:#DCFCE7;color:#166534}
+  .chip-galeri{background:#DBEAFE;color:#1E40AF}
+  .chip-umum{background:#F1F5F9;color:#334155}
+  .chip-libur{background:#FEE2E2;color:#991B1B}
+  .chip-sambangan{background:#E0E7FF;color:#3730A3}
+  .chip-ujian{background:#FEF3C7;color:#92400E}
+  .galeri-item{position:relative;overflow:hidden;border-radius:1rem;cursor:pointer;aspect-ratio:4/3}
+  .galeri-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .galeri-item:hover img{transform:scale(1.07)}
+  .galeri-item figcaption{position:absolute;inset:auto 0 0 0;padding:.8rem 1rem;color:#fff;font-weight:700;font-size:.9rem;background:linear-gradient(transparent,rgba(10,53,40,.85))}
+  .faq-jawaban{max-height:0;overflow:hidden;transition:max-height .3s ease}
+  .faq-item.terbuka .faq-jawaban{max-height:300px}
+  .faq-item.terbuka .faq-panah{transform:rotate(180deg)}
+  .faq-panah{transition:transform .3s}
+  .halaman{display:none;animation:fadeUp .45s ease}
+  .halaman.aktif{display:block}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .hero-overlay{background:linear-gradient(180deg,rgba(6,32,24,.62) 0%,rgba(6,32,24,.45) 45%,rgba(6,32,24,.78) 100%)}
+  .modal-bg{position:fixed;inset:0;background:rgba(10,30,22,.65);backdrop-filter:blur(2px);z-index:80;display:flex;align-items:flex-start;justify-content:center;padding:1rem;overflow-y:auto}
+  .modal-kartu{background:#fff;border-radius:1.1rem;max-width:640px;width:100%;margin:2rem auto;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);animation:fadeUp .3s ease}
+  .modal-tutup{position:sticky;top:0;display:flex;justify-content:flex-end;padding:.6rem .6rem 0}
+  .input{width:100%;border:1.5px solid #D9D6CF;border-radius:.7rem;padding:.65rem .85rem;font-size:.95rem;background:#fff}
+  .input:focus{outline:none;border-color:var(--hijau);box-shadow:0 0 0 3px rgba(15,76,58,.15)}
+  label.lbl{display:block;font-weight:700;font-size:.85rem;margin-bottom:.3rem;color:#334155}
+  .langkah{width:2.4rem;height:2.4rem;border-radius:99px;background:var(--hijau);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+  .tabel{width:100%;border-collapse:collapse;font-size:.92rem}
+  .tabel th{background:var(--hijau);color:#fff;text-align:left;padding:.65rem .8rem;font-weight:700}
+  .tabel td{padding:.65rem .8rem;border-bottom:1px solid var(--garis);vertical-align:top}
+  .tabel tr:nth-child(even) td{background:#F7F5F0}
+  .wa-float{position:fixed;right:1rem;bottom:1rem;z-index:70;width:3.6rem;height:3.6rem;border-radius:99px;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px -6px rgba(37,211,102,.6);transition:transform .2s}
+  .wa-float:hover{transform:scale(1.08)}
+  .toast{position:fixed;left:50%;bottom:1.4rem;transform:translateX(-50%);z-index:90;background:#0F4C3A;color:#fff;padding:.7rem 1.1rem;border-radius:.8rem;font-weight:600;box-shadow:0 14px 30px -10px rgba(0,0,0,.4)}
+  .skeleton{animation:pulse 1.4s ease-in-out infinite;background:#E8E6E1;border-radius:.75rem}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+  @media print{
+    body *{visibility:hidden}
+    #kartu-cetak,#kartu-cetak *{visibility:visible}
+    #kartu-cetak{position:absolute;inset:0;margin:0}
+    .no-print{display:none!important}
+  }
+</style>
+</head>
+<body class="font-isi">
+
+<!-- Konfigurasi situs (dulu disuntik server oleh Code.gs) kini ada di config.js -->
+
+<!-- ===== TOPBAR ===== -->
+<div class="bg-hijau-tua text-white text-xs sm:text-sm no-print">
+  <div class="max-w-6xl mx-auto px-4 py-2 flex flex-wrap gap-x-5 gap-y-1 items-center justify-between">
+    <span>Dusun Sonokembang RT. 01 RW. 04, Desa Sepanjang, Kecamatan Gondanglegi, Kabupaten Malang, Jawa Timur 65174</span>
+    <a class="font-bold hover:underline" href="https://wa.me/6282335356582" target="_blank" rel="noopener">WA Panitia PSB: 0823-3535-6582</a>
+  </div>
+</div>
+
+<!-- ===== HEADER / NAVIGASI ===== -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-[#E7E5E0] no-print">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+    <a href="#beranda" class="flex items-center gap-3" onclick="goPage('beranda')">
+      <img src="https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/site-assets/logo/logo-pesantren-sirojul-ulum-as-sarqowi.jpg" alt="Logo Sirojul Ulum As-Sarqowi" class="w-12 h-12 rounded-full object-cover border-2 border-emas bg-white">
+      <span class="leading-tight">
+        <span class="block font-judul font-bold text-hijau text-base sm:text-lg">Sirojul Ulum As-Sarqowi</span>
+        <span class="block text-[11px] sm:text-xs text-slate-500 font-semibold">Pondok Pesantren &middot; Gondanglegi, Malang</span>
+      </span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-6">
+      <a href="#beranda" class="nav-link" data-nav="beranda" onclick="goPage('beranda')">Beranda</a>
+      <div class="dropdown">
+        <a href="#profil" class="nav-link" data-nav="profil" onclick="goPage('profil')">Profil &#9662;</a>
+        <div class="dropdown-menu">
+          <a href="#profil" onclick="goPage('profil');bukaTab('profil','sejarah')">Sejarah Pesantren</a>
+          <a href="#profil" onclick="goPage('profil');bukaTab('profil','visimisi')">Visi &amp; Misi</a>
+          <a href="#profil" onclick="goPage('profil');bukaTab('profil','pengurus')">Struktur Pengurus</a>
+          <a href="#profil" onclick="goPage('profil');bukaTab('profil','fasilitas')">Fasilitas</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="#pendidikan" class="nav-link" data-nav="pendidikan" onclick="goPage('pendidikan')">Pendidikan &#9662;</a>
+        <div class="dropdown-menu">
+          <a href="#pendidikan" onclick="goPage('pendidikan');scrollKe('jenjang-madin')">Madrasah Diniyah</a>
+          <a href="#pendidikan" onclick="goPage('pendidikan');scrollKe('jenjang-smp')">SMP</a>
+          <a href="#pendidikan" onclick="goPage('pendidikan');scrollKe('jenjang-ma')">MA</a>
+          <a href="#pendidikan" onclick="goPage('pendidikan');scrollKe('jenjang-tpq')">TPQ Raudlatul Ulum</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="#kesantrian" class="nav-link" data-nav="kesantrian" onclick="goPage('kesantrian')">Kesantrian &#9662;</a>
+        <div class="dropdown-menu">
+          <a href="#kesantrian" onclick="goPage('kesantrian');bukaTab('kesantrian','harian')">Jadwal Kegiatan Harian</a>
+          <a href="#kesantrian" onclick="goPage('kesantrian');bukaTab('kesantrian','madin')">Jadwal Madrasah Diniyah</a>
+          <a href="#kesantrian" onclick="goPage('kesantrian');bukaTab('kesantrian','tpq')">Jadwal TPQ</a>
+          <a href="#kesantrian" onclick="goPage('kesantrian');bukaTab('kesantrian','tatib')">Tata Tertib &amp; Adab</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="#psb" class="nav-link" data-nav="psb" onclick="goPage('psb')">PSB &#9662;</a>
+        <div class="dropdown-menu">
+          <a href="#psb" onclick="goPage('psb');bukaTab('psb','alur')">Alur Pendaftaran</a>
+          <a href="#psb" onclick="goPage('psb');bukaTab('psb','syarat')">Syarat &amp; Biaya</a>
+          <a href="#psb" onclick="goPage('psb');bukaTab('psb','faq')">Tanya Jawab (FAQ)</a>
+          <a href="#psb" onclick="goPage('psb');bukaTab('psb','formulir')">Formulir Online</a>
+        </div>
+      </div>
+      <a href="#informasi" class="nav-link" data-nav="informasi" onclick="goPage('informasi')">Informasi</a>
+      <a href="#galeri" class="nav-link" data-nav="galeri" onclick="goPage('galeri')">Galeri</a>
+      <a href="#alumni" class="nav-link" data-nav="alumni" onclick="goPage('alumni')">Alumni</a>
+      <a href="#kontak" class="nav-link" data-nav="kontak" onclick="goPage('kontak')">Kontak &amp; Donasi</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="#psb" onclick="goPage('psb');bukaTab('psb','formulir')" class="btn-emas hidden sm:inline-block font-bold text-sm px-4 py-2.5 rounded-full">Daftar Santri Baru</a>
+      <button class="lg:hidden text-3xl leading-none px-2 text-hijau" onclick="toggleDrawer(true)" aria-label="Buka menu">&#9776;</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== DRAWER MENU HP ===== -->
+<div id="drawer" class="fixed inset-0 z-[70] hidden no-print">
+  <div class="absolute inset-0 bg-black/50" onclick="toggleDrawer(false)"></div>
+  <div class="absolute right-0 top-0 h-full w-80 max-w-[85vw] bg-white shadow-2xl p-5 overflow-y-auto">
+    <div class="flex items-center justify-between mb-4">
+      <span class="font-judul font-bold text-hijau text-lg">Menu Pesantren</span>
+      <button class="text-2xl px-2" onclick="toggleDrawer(false)" aria-label="Tutup menu">&times;</button>
+    </div>
+    <div class="flex flex-col gap-1 font-semibold text-slate-700" id="drawer-links"></div>
+    <a href="#psb" onclick="toggleDrawer(false);goPage('psb');bukaTab('psb','formulir')" class="btn-emas block text-center font-bold px-4 py-3 rounded-full mt-5">Daftar Santri Baru (PSB)</a>
+    <p class="text-xs text-slate-500 mt-5 leading-relaxed">Dusun Sonokembang RT. 01 RW. 04, Desa Sepanjang, Kecamatan Gondanglegi, Kabupaten Malang, Jawa Timur 65174<br>WA: 0823-3535-6582</p>
+  </div>
+</div>
+
+<main class="max-w-6xl mx-auto px-4 pb-16">
+
+<!-- ================= BERANDA ================= -->
+<section id="page-beranda" class="halaman aktif">
+  <!-- Hero -->
+  <div class="relative rounded-2xl overflow-hidden mt-5 min-h-[480px] sm:min-h-[540px] flex items-end">
+    <img src="https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/site-assets/hero/gedung-pesantren.jpg" alt="Gedung Pondok Pesantren Sirojul Ulum As-Sarqowi" class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 hero-overlay"></div>
+    <div class="relative p-6 sm:p-10 text-white max-w-3xl">
+      <p class="font-arab text-2xl sm:text-3xl text-[#E7C766] mb-3">&#1587;&#1585;&#1575;&#1580; &#1575;&#1604;&#1593;&#1604;&#1608;&#1605; &mdash; Sirojul Ulum</p>
+      <h1 class="text-3xl sm:text-5xl font-bold leading-tight">Mencetak Generasi Tafaqquh Fiddin, Berakhlakul Karimah, dan Berwawasan Luas</h1>
+      <p class="mt-4 text-white/90 text-base sm:text-lg leading-relaxed">Pondok Pesantren Sirojul Ulum As-Sarqowi &mdash; memadukan kedalaman tradisi keilmuan pesantren dengan kecakapan hidup masa kini.</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="#psb" onclick="goPage('psb');bukaTab('psb','formulir')" class="btn-emas font-bold px-6 py-3 rounded-full">Daftar Santri Baru (PSB)</a>
+        <a href="#profil" onclick="goPage('profil')" class="btn-outline-putih font-bold px-6 py-3 rounded-full">Jelajahi Profil Pesantren</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sambutan Pengasuh -->
+  <div class="grid md:grid-cols-5 gap-6 mt-10 items-center">
+    <div class="md:col-span-2">
+      <img src="https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/site-assets/pengasuh/kh-chofi.jpg" alt="KH. Chofi, Pengasuh Pondok Pesantren Sirojul Ulum As-Sarqowi" class="w-full rounded-2xl object-cover aspect-[4/5] border-4 border-white shadow-lg">
+      <p class="text-center font-bold mt-3">KH. Chofi</p>
+      <p class="text-center text-sm text-slate-500">Pendiri &amp; Pengasuh Pondok Pesantren</p>
+    </div>
+    <div class="md:col-span-3">
+      <p class="text-emas font-bold tracking-wide text-sm">SAMBUATAN PENGASUH &middot; MUQADDIMAH</p>
+      <h2 class="text-3xl font-bold text-hijau mt-2">Sirojul Ulum: Pelita Ilmu yang Menerangi Umat</h2>
+      <div class="garis-emas my-4"></div>
+      <p class="leading-relaxed text-slate-700">&ldquo;Sirojul Ulum&rdquo; berarti pelita ilmu. Pesantren ini didirikan agar ilmu menjadi cahaya &mdash; menerangi santri, keluarga, dan masyarakat sekitar. Sejak 4 Januari 2002, kami membimbing santri menuntut ilmu agama dengan tekun, berakhlak karimah, dan peduli terhadap sesama serta lingkungan.</p>
+      <p class="leading-relaxed text-slate-700 mt-3">Di bawah naungan Yayasan Darul Ilmi Sonokembang, santri belajar kitab kuning, Al-Qur&rsquo;an, dan ilmu-ilmu keislaman setiap sore dan malam, sambil menempuh pendidikan formal dan TPQ.</p>
+      <button class="mt-5 font-bold text-hijau underline underline-offset-4" onclick="bukaModal('modal-sambutan')">Baca Sambutan Selengkapnya &rarr;</button>
+    </div>
+  </div>
+
+  <!-- Program Unggulan -->
+  <div class="mt-12">
+    <h2 class="text-2xl sm:text-3xl font-bold text-hijau text-center">Program Unggulan</h2>
+    <div class="garis-emas mx-auto my-4"></div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="kartu p-5"><p class="text-3xl">&#128214;</p><h3 class="font-bold text-lg mt-2 text-hijau">Madrasah Diniyah</h3><p class="text-sm text-slate-600 mt-1 leading-relaxed">Kajian kitab kuning setiap sore 15.30&ndash;17.00 dan malam 19.00&ndash;20.00 WIB.</p></div>
+      <div class="kartu p-5"><p class="text-3xl">&#128366;</p><h3 class="font-bold text-lg mt-2 text-hijau">Tahfidz &amp; TPQ</h3><p class="text-sm text-slate-600 mt-1 leading-relaxed">Pembinaan baca-tulis Al-Qur&rsquo;an sejak dini di TPQ Raudlatul Ulum (NSTPQ 411235071529).</p></div>
+      <div class="kartu p-5"><p class="text-3xl">&#127979;</p><h3 class="font-bold text-lg mt-2 text-hijau">Pendidikan Formal</h3><p class="text-sm text-slate-600 mt-1 leading-relaxed">Jenjang SMP dan MA yang terpadu dengan kehidupan dan pembinaan pesantren.</p></div>
+      <div class="kartu p-5"><p class="text-3xl">&#129309;</p><h3 class="font-bold text-lg mt-2 text-hijau">Pembinaan Akhlak</h3><p class="text-sm text-slate-600 mt-1 leading-relaxed">Salawat, kegiatan keagamaan, dan pembiasaan adab santri dalam keseharian.</p></div>
+    </div>
+  </div>
+
+  <!-- Sekilas Kehidupan Santri -->
+  <div class="mt-12">
+    <h2 class="text-2xl sm:text-3xl font-bold text-hijau text-center">Sekilas Kehidupan Santri &amp; Fasilitas</h2>
+    <div class="garis-emas mx-auto my-4"></div>
+    <div id="galeri-beranda" class="grid grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    <p class="text-center text-sm text-slate-500 mt-4">Foto asli kegiatan pesantren &middot; <a href="#galeri" onclick="goPage('galeri')" class="font-bold text-hijau underline">Lihat galeri lengkap &rarr;</a></p>
+  </div>
+
+  <!-- Kabar Pesantren -->
+  <div class="mt-12">
+    <div class="flex items-end justify-between flex-wrap gap-2">
+      <h2 class="text-2xl sm:text-3xl font-bold text-hijau">Kabar Pesantren &amp; Kajian</h2>
+      <a href="#informasi" onclick="goPage('informasi')" class="font-bold text-hijau text-sm underline">Semua kabar &rarr;</a>
+    </div>
+    <div class="garis-emas my-4"></div>
+    <div id="kabar-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="kartu p-5 skeleton h-48"></div><div class="kartu p-5 skeleton h-48"></div><div class="kartu p-5 skeleton h-48"></div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="mt-12 bg-hijau rounded-2xl p-8 text-center text-white">
+    <h2 class="text-2xl sm:text-3xl font-bold">Putra-putri Anda calon generasi pelita ilmu?</h2>
+    <p class="text-white/85 mt-2">Pendaftaran Santri Baru dibuka. Isi formulir online &mdash; cukup dari HP, berkas otomatis dikompres agar cepat terkirim.</p>
+    <a href="#psb" onclick="goPage('psb');bukaTab('psb','formulir')" class="btn-emas inline-block font-bold px-7 py-3 rounded-full mt-5">Isi Formulir PSB Sekarang</a>
+  </div>
+</section>
+
+<!-- ================= PROFIL ================= -->
+<section id="page-profil" class="halaman">
+  <h1 class="text-3xl sm:text-4xl font-bold text-hijau mt-8">Profil Pesantren</h1>
+  <div class="garis-emas my-4"></div>
+  <div class="flex gap-2 overflow-x-auto pb-1" data-tabgroup="profil">
+    <button class="tab-btn aktif" data-tab="sejarah" onclick="bukaTab('profil','sejarah')">Sejarah</button>
+    <button class="tab-btn" data-tab="visimisi" onclick="bukaTab('profil','visimisi')">Visi &amp; Misi</button>
+    <button class="tab-btn" data-tab="pengurus" onclick="bukaTab('profil','pengurus')">Struktur Pengurus</button>
+    <button class="tab-btn" data-tab="fasilitas" onclick="bukaTab('profil','fasilitas')">Fasilitas</button>
+  </div>
+
+  <div class="tab-panel mt-6" data-panel="profil-sejarah">
+    <div class="kartu p-6 leading-relaxed text-slate-700">
+      <h2 class="text-2xl font-bold text-hijau">Sejarah Singkat</h2>
+      <p class="mt-3">Cikal bakal Pondok Pesantren Sirojul Ulum As-Sarqowi dirintis dan mulai berdiri pada <b>4 Januari 2002</b> oleh <b>KH. Chofi</b>. Guna memperkuat kelembagaan serta memperluas manfaat pendidikan bagi masyarakat, pada tahun <b>2015</b> didirikan payung hukum yayasan bernama <b>Darul Ilmi Sonokembang</b>.</p>
+      <p class="mt-3">Pesantren berdiri di atas tanah wakaf dengan bangunan permanen, didukung dana yayasan serta para donatur. Dalam kesehariannya, pesantren diasuh langsung oleh pendirinya, KH. Chofi (kelahiran Malang, 1 Maret 1957). Beliau menempuh pendidikan di Pondok Pesantren Raudlatul Ulum I Ganjaran (1971&ndash;1989), menyelesaikan jenjang MTs dan MA di lembaga tersebut, serta meraih gelar Sarjana (S1) Fakultas Tarbiyah Universitas Sunan Giri pada tahun 1986.</p>
+      <p class="mt-3">Selain berkhidmat di pesantren, KH. Chofi aktif di tengah masyarakat melalui Ranting NU Desa Sepanjang, Karang Taruna, hingga pemberdayaan petani dan ketahanan pangan di Kecamatan Gondanglegi.</p>
+      <p class="mt-3 text-sm text-slate-500">TPQ Raudlatul Ulum &mdash; bagian dari lembaga ini &mdash; mulai menyelenggarakan pembelajaran sejak <b>15 Februari 2004</b> (NSTPQ 411235071529).</p>
+    </div>
+  </div>
+
+  <div class="tab-panel mt-6 hidden" data-panel="profil-visimisi">
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="kartu p-6"><h2 class="text-2xl font-bold text-hijau">Visi</h2><p class="mt-3 leading-relaxed text-slate-700">Mencetak generasi <i>tafaqquh fiddin</i> yang berakhlakul karimah, berilmu luas, serta peduli terhadap sesama dan lingkungan.</p></div>
+      <div class="kartu p-6"><h2 class="text-2xl font-bold text-hijau">Misi</h2><ul class="mt-3 space-y-2 text-slate-700 list-disc pl-5"><li>Menyelenggarakan pendidikan keagamaan (Madrasah Diniyah &amp; TPQ) yang tekun dan berkesinambungan.</li><li>Memadukan tradisi keilmuan pesantren dengan pendidikan formal dan kecakapan hidup.</li><li>Membina akhlak karimah santri melalui pembiasaan ibadah dan adab sehari-hari.</li><li>Mengabdi kepada masyarakat sekitar melalui dakwah dan pemberdayaan.</li></ul><p class="text-xs text-slate-400 mt-4">Rumusan visi-misi di atas disusun dari dokumen &ldquo;Tentang Kami&rdquo;; pengurus dapat menyesuaikan redaksi resminya di sini.</p></div>
+    </div>
+  </div>
+
+  <div class="tab-panel mt-6 hidden" data-panel="profil-pengurus">
+    <div class="grid sm:grid-cols-3 gap-4">
+      <div class="kartu p-5 text-center"><img src="https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/site-assets/pengasuh/kh-chofi.jpg" alt="KH. Chofi" class="w-28 h-28 rounded-full object-cover mx-auto border-2 border-emas"><h3 class="font-bold text-lg mt-3">KH. Chofi</h3><p class="text-sm text-emas font-bold">Pendiri &amp; Pengasuh</p><p class="text-xs text-slate-500 mt-1">Pengasuh harian pesantren sejak 2002</p></div>
+      <div class="kartu p-5 text-center"><div class="w-28 h-28 rounded-full bg-hijau text-white flex items-center justify-center mx-auto text-3xl font-bold">SF</div><h3 class="font-bold text-lg mt-3">Muhammad Syahrul Faizin</h3><p class="text-sm text-emas font-bold">Kepala Pondok Pesantren</p><p class="text-xs text-slate-500 mt-1">Kepemimpinan operasional harian pondok</p></div>
+      <div class="kartu p-5 text-center"><div class="w-28 h-28 rounded-full bg-hijau text-white flex items-center justify-center mx-auto text-3xl font-bold">M</div><h3 class="font-bold text-lg mt-3">Ibu Nyai Masruroh</h3><p class="text-sm text-emas font-bold">Kepala TPQ Raudlatul Ulum</p><p class="text-xs text-slate-500 mt-1">Memimpin 12 pendidik &amp; 81 santri TPQ</p></div>
+    </div>
+    <p class="text-sm text-slate-500 mt-4 bg-amber-50 border border-amber-200 rounded-xl p-4">&#9888; Struktur pengurus lengkap (bendahara, sekretaris, ustaz/ustazah, dan pembina) belum ada di dokumen bahan. Lengkapi daftarnya ke pengurus sebelum diumumkan &mdash; jangan tampilkan nama yang belum dikonfirmasi.</p>
+  </div>
+
+  <div class="tab-panel mt-6 hidden" data-panel="profil-fasilitas">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="kartu overflow-hidden"><img src="https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/site-assets/hero/gedung-pesantren.jpg" alt="Gedung Pesantren" class="w-full h-44 object-cover"><div class="p-4"><h3 class="font-bold text-hijau">Gedung Pesantren</h3><p class="text-sm text-slate-600">Bangunan permanen di atas tanah wakaf yayasan.</p></div></div>
+      <div class="kartu p-5"><h3 class="font-bold text-hijau text-lg">Masjid &amp; Musala</h3><p class="text-sm text-slate-600 mt-1">Pusat ibadah, salawat, dan kajian santri setiap hari.</p></div>
+      <div class="kartu p-5"><h3 class="font-bold text-hijau text-lg">Asrama Santri</h3><p class="text-sm text-slate-600 mt-1">Asrama santri mukim putra dan putri yang bersih dan tertib.</p></div>
+      <div class="kartu p-5"><h3 class="font-bold text-hijau text-lg">Ruang Kelas</h3><p class="text-sm text-slate-600 mt-1">Kelas Madrasah Diniyah dan TPQ Raudlatul Ulum.</p></div>
+      <div class="kartu p-5"><h3 class="font-bold text-hijau text-lg">Perpustakaan</h3><p class="text-sm text-slate-600 mt-1">Koleksi kitab dan buku penunjang kajian santri.</p></div>
+      <div class="kartu p-5"><h3 class="font-bold text-hijau text-lg">Ekstrakurikuler</h3><p class="text-sm text-slate-600 mt-1">Hadroh, pencak silat, kaligrafi, dan jurnalistik.</p></div>
+    </div>
+    <p class="text-sm text-slate-500 mt-4">Daftar fasilitas di atas mengikuti dokumen desain. Luas tanah dan bangunan belum tercantum di dokumen bahan (kosong) &mdash; isi setelah ada data resmi dari yayasan.</p>
+  </div>
+</section>
+
+<!-- ================= PENDIDIKAN ================= -->
+<section id="page-pendidikan" class="halaman">
+  <h1 class="text-3xl sm:text-4xl font-bold text-hijau mt-8">Pendidikan</h1>
+  <div class="garis-emas my-4"></div>
+  <p class="text-slate-600 leading-relaxed max-w-3xl">Sistem pendidikan pesantren memadukan kajian keagamaan tradisional dengan pendidikan formal dan pembinaan Al-Qur&rsquo;an sejak dini.</p>
+
+  <div id="jenjang-madin" class="kartu p-6 mt-6 scroll-mt-28">
+    <h2 class="text-2xl font-bold text-hijau">Madrasah Diniyah</h2>
+    <p class="mt-2 text-slate-700 leading-relaxed">Kajian kitab kuning dan ilmu-ilmu keislaman yang dilaksanakan rutin setiap hari: <b>sore 15.30&ndash;17.00 WIB</b> dan <b>malam 19.00&ndash;20.00 WIB</b>. Dibimbing 7 tenaga pendidik (4 ustaz dan 3 ustazah) untuk 60 santri mukim maupun non-mukim (30 putra, 30 putri).</p>
+  </div>
+  <div id="jenjang-smp" class="kartu p-6 mt-4 scroll-mt-28">
+    <h2 class="text-2xl font-bold text-hijau">SMP</h2>
+    <p class="mt-2 text-slate-700 leading-relaxed">Jenjang pendidikan formal tingkat SMP yang terpadu dengan kehidupan pesantren &mdash; santri menempuh pendidikan formal di siang hari dan kajian diniyah di sore serta malam hari.</p>
+  </div>
+  <div id="jenjang-ma" class="kartu p-6 mt-4 scroll-mt-28">
+    <h2 class="text-2xl font-bold text-hijau">MA (Madrasah Aliyah)</h2>
+    <p class="mt-2 text-slate-700 leading-relaxed">Jenjang pendidikan formal tingkat MA bagi santri yang melanjutkan pendalaman ilmu agama sekaligus pendidikan umum setingkat SMA.</p>
+  </div>
+  <div id="jenjang-tpq" class="kartu p-6 mt-4 scroll-mt-28">
+    <h2 class="text-2xl font-bold text-hijau">Taman Pendidikan Al-Qur&rsquo;an (TPQ) Raudlatul Ulum</h2>
+    <p class="mt-2 text-slate-700 leading-relaxed">Lembaga pendidikan nonformal pembinaan baca-tulis Al-Qur&rsquo;an dan penanaman dasar nilai keislaman sejak dini. Berdiri <b>15 Februari 2004</b>, NSTPQ <b>411235071529</b>, di bawah naungan Yayasan Darul Ilmi Sonokembang. Kepala TPQ: <b>Ibu Nyai Masruroh</b>. Didukung 12 tenaga pendidik (2 ustaz, 10 ustazah) yang membimbing <b>81 santri</b> (51 putra, 30 putri). Pembelajaran terbagi dalam beberapa kelas sesuai jenjang kemampuan santri, setiap hari <b>15.30&ndash;17.00 WIB</b>.</p>
+  </div>
+</section>
+
+<!-- ================= KESANTRIAN ================= -->
+<section id="page-kesantrian" class="halaman">
+  <h1 class="text-3xl sm:text-4xl font-bold text-hijau mt-8">Kesantrian</h1>
+  <div class="garis-emas my-4"></div>
+  <div class="flex gap-2 overflow-x-auto pb-1" data-tabgroup="kesantrian">
+    <button class="tab-btn aktif" data-tab="harian" onclick="bukaTab('kesantrian','harian')">Jadwal Harian</button>
+    <button class="tab-btn" data-tab="madin" onclick="bukaTab('kesantrian','madin')">Jadwal Madrasah Diniyah</button>
+    <button class="tab-btn" data-tab="tpq" onclick="bukaTab('kesantrian','tpq')">Jadwal TPQ</button>
+    <button class="tab-btn" data-tab="tatib" onclick="bukaTab('kesantrian','tatib')">Tata Tertib &amp; Adab</button>
+  </div>
+
+  <div class="tab-panel mt-6" data-panel="kesantrian-harian">
+    <div class="overflow-x-auto kartu"><table class="tabel">
+      <tr><th>Waktu</th><th>Kegiatan</th><th>Keterangan</th></tr>
+      <tr><td class="font-bold">15.30&ndash;17.00</td><td>Kajian Madrasah Diniyah (sore)</td><td>Seluruh santri &mdash; terverifikasi dari dokumen bahan</td></tr>
+      <tr><td class="font-bold">15.30&ndash;17.00</td><td>Mengaji TPQ Raudlatul Ulum</td><td>Santri TPQ, kelas per jenjang kemampuan</td></tr>
+      <tr><td class="font-bold">19.00&ndash;20.00</td><td>Kajian Madrasah Diniyah (malam)</td><td>Seluruh santri &mdash; terverifikasi dari dokumen bahan</td></tr>
+      <tr><td>&mdash;</td><td>Kegiatan ibadah &amp; pembiasaan harian lainnya</td><td class="text-slate-500">Belum diisi &mdash; minta jadwal lengkap dari pengurus sebelum diumumkan</td></tr>
+    </table></div>
+    <p class="text-sm text-slate-500 mt-3">Hanya jam kajian di atas yang tercantum di dokumen bahan. Jadwal salat berjamaah, tahajud, piket, dan kegiatan lain jangan dikarang &mdash; lengkapi dari pengurus.</p>
+  </div>
+  <div class="tab-panel mt-6 hidden" data-panel="kesantrian-madin">
+    <div class="overflow-x-auto kartu"><table class="tabel">
+      <tr><th>Hari</th><th>Sore (15.30&ndash;17.00)</th><th>Malam (19.00&ndash;20.00)</th></tr>
+      <tr><td class="font-bold">Senin&ndash;Sabtu</td><td>Kajian kitab kuning</td><td>Kajian kitab kuning</td></tr>
+      <tr><td class="font-bold">Ahad</td><td class="text-slate-500">Libur / kegiatan khusus</td><td class="text-slate-500">Libur / kegiatan khusus</td></tr>
+    </table></div>
+    <p class="text-sm text-slate-500 mt-3">Pembagian kitab per hari dan per kelas belum ada di dokumen bahan &mdash; lengkapi dari pengurus.</p>
+  </div>
+  <div class="tab-panel mt-6 hidden" data-panel="kesantrian-tpq">
+    <div class="overflow-x-auto kartu"><table class="tabel">
+      <tr><th>Hari</th><th>Waktu</th><th>Kegiatan</th></tr>
+      <tr><td class="font-bold">Setiap hari</td><td>15.30&ndash;17.00 WIB</td><td>Mengaji Al-Qur&rsquo;an &amp; dasar keislaman, kelas per jenjang kemampuan</td></tr>
+    </table></div>
+  </div>
+  <div class="tab-panel mt-6 hidden" data-panel="kesantrian-tatib">
+    <div class="kartu p-6 leading-relaxed text-slate-700">
+      <h2 class="text-2xl font-bold text-hijau">Tata Tertib &amp; Adab Santri</h2>
+      <ul class="list-disc pl-5 mt-3 space-y-2">
+        <li>Mengikuti seluruh kajian Madrasah Diniyah sore dan malam dengan tertib.</li>
+        <li>Menjaga salat berjamaah, kebersihan asrama, dan kerapian berpakaian.</li>
+        <li>Menghormati pengasuh, ustaz/ustazah, dan sesama santri; menjaga lisan dan akhlak.</li>
+        <li>Izin keluar pesantren dan kepulangan hanya dengan persetujuan pengurus/orang tua.</li>
+        <li>Menjaga barang bawaan dan fasilitas pesantren; dilarang membawa barang terlarang.</li>
+      </ul>
+      <p class="text-sm text-slate-500 mt-4">Butir di atas adalah tata tertib umum pesantren. Tata tertib resmi tertulis dari pengurus belum ada di dokumen bahan &mdash; ganti dengan dokumen resmi bila sudah tersedia.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PSB ================= -->
+<section id="page-psb" class="halaman">
+  <h1 class="text-3xl sm:text-4xl font-bold text-hijau mt-8">Pendaftaran Santri Baru (PSB)</h1>
+  <div class="garis-emas my-4"></div>
+  <div class="flex gap-2 overflow-x-auto pb-1" data-tabgroup="psb">
+    <button class="tab-btn aktif" data-tab="alur" onclick="bukaTab('psb','alur')">Alur Pendaftaran</button>
+    <button class="tab-btn" data-tab="syarat" onclick="bukaTab('psb','syarat')">Syarat &amp; Biaya</button>
+    <button class="tab-btn" data-tab="faq" onclick="bukaTab('psb','faq')">Tanya Jawab</button>
+    <button class="tab-btn" data-tab="formulir" onclick="bukaTab('psb','formulir')">Formulir Online</button>
+  </div>
+
+  <div class="tab-panel mt-6" data-panel="psb-alur">
+    <div class="grid sm:grid-cols-2 gap-4">
+      <div class="kartu p-5 flex gap-4"><span class="langkah">1</span><div><h3 class="font-bold">Isi Formulir Online</h3><p class="text-sm text-slate-600 mt-1">Lengkapi biodata santri &amp; orang tua, pilih jenjang, unggah KK, Akta Kelahiran, dan Pas Foto dari HP.</p></div></div>
+      <div class="kartu p-5 flex gap-4"><span class="langkah">2</span><div><h3 class="font-bold">Terima Nomor Pendaftaran</h3><p class="text-sm text-slate-600 mt-1">Setelah submit, Anda menerima Nomor Pendaftaran (PSB-2026-XXXX) dan Kartu Bukti Pendaftaran (PDF) yang bisa diunduh.</p></div></div>
+      <div class="kartu p-5 flex gap-4"><span class="langkah">3</span><div><h3 class="font-bold">Konfirmasi via WhatsApp</h3><p class="text-sm text-slate-600 mt-1">Ketuk tombol konfirmasi &mdash; pesan berisi data pendaftaran otomatis terkirim ke panitia PSB.</p></div></div>
+      <div class="kartu p-5 flex gap-4"><span class="langkah">4</span><div><h3 class="font-bold">Verifikasi &amp; Pengumuman</h3><p class="text-sm text-slate-600 mt-1">Panitia memverifikasi berkas dan menghubungi wali santri untuk tahap selanjutnya.</p></div></div>
+    </div>
+  </div>
+
+  <div class="tab-panel mt-6 hidden" data-panel="psb-syarat">
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="kartu p-6"><h2 class="text-xl font-bold text-hijau">Syarat Pendaftaran</h2><ul class="list-disc pl-5 mt-3 space-y-2 text-slate-700"><li>Mengisi formulir pendaftaran online dengan data yang benar.</li><li>Menyiapkan Kartu Keluarga (KK) &mdash; foto/scan jelas.</li><li>Menyiapkan Akta Kelahiran santri &mdash; foto/scan jelas.</li><li>Menyiapkan Pas Foto santri terbaru.</li><li>Bersedia mengikuti tata tertib dan pembinaan pesantren.</li></ul></div>
+      <div class="kartu p-6"><h2 class="text-xl font-bold text-hijau">Rincian Biaya</h2><p class="mt-3 text-slate-700 leading-relaxed">Rincian biaya pendaftaran dan bulanan <b>belum diumumkan</b> &mdash; dokumen bahan tidak mencantumkan angka biaya. Silakan hubungi panitia PSB via WhatsApp <a class="font-bold text-hijau underline" href="https://wa.me/6282335356582" target="_blank" rel="noopener">0823-3535-6582</a> untuk informasi biaya terbaru.</p><p class="text-sm text-slate-500 mt-3">Panitia: setelah biaya ditetapkan, tulis rinciannya di sini (bukan angka karangan).</p></div>
+    </div>
+  </div>
+
+  <div class="tab-panel mt-6 hidden" data-panel="psb-faq">
+    <div class="space-y-3" id="faq-list">
+      <div class="kartu faq-item"><button class="w-full text-left p-4 font-bold flex justify-between gap-3" onclick="toggleFaq(this)">Apakah pendaftaran bisa dari HP? <span class="faq-panah">&#9662;</span></button><div class="faq-jawaban"><p class="px-4 pb-4 text-sm text-slate-600 leading-relaxed">Bisa. Formulir dirancang mobile-first. Foto berkas yang dipilih otomatis dikompres (maks. lebar 1200px, kualitas JPEG 0.7) sebelum dikirim, supaya unggahan cepat dan tidak gagal.</p></div></div>
+      <div class="kartu faq-item"><button class="w-full text-left p-4 font-bold flex justify-between gap-3" onclick="toggleFaq(this)">Apa saja berkas yang harus diunggah? <span class="faq-panah">&#9662;</span></button><div class="faq-jawaban"><p class="px-4 pb-4 text-sm text-slate-600 leading-relaxed">Tiga berkas: Kartu Keluarga (KK), Akta Kelahiran, dan Pas Foto santri. Ketiganya wajib diunggah pada formulir.</p></div></div>
+      <div class="kartu faq-item"><button class="w-full text-left p-4 font-bold flex justify-between gap-3" onclick="toggleFaq(this)">Bagaimana saya tahu pendaftaran berhasil? <span class="faq-panah">&#9662;</span></button><div class="faq-jawaban"><p class="px-4 pb-4 text-sm text-slate-600 leading-relaxed">Setelah submit berhasil, muncul Nomor Pendaftaran (format PSB-2026-XXXX) beserta tombol unduh Kartu Bukti Pendaftaran (PDF) dan tombol konfirmasi ke panitia via WhatsApp.</p></div></div>
+      <div class="kartu faq-item"><button class="w-full text-left p-4 font-bold flex justify-between gap-3" onclick="toggleFaq(this)">Apakah data saya aman? <span class="faq-panah">&#9662;</span></button><div class="faq-jawaban"><p class="px-4 pb-4 text-sm text-slate-600 leading-relaxed">Berkas identitas (KK, akta) disimpan di penyimpanan privat panitia dan tidak dibuat publik &mdash; hanya panitia yang dapat membukanya.</p></div></div>
+      <div class="kartu faq-item"><button class="w-full text-left p-4 font-bold flex justify-between gap-3" onclick="toggleFaq(this)">Ke mana bertanya bila ada kendala? <span class="faq-panah">&#9662;</span></button><div class="faq-jawaban"><p class="px-4 pb-4 text-sm text-slate-600 leading-relaxed">Hubungi panitia PSB via WhatsApp 0823-3535-6582 atau datang langsung ke Dusun Sonokembang RT 01 RW 04, Desa Sepanjang, Gondanglegi, Malang.</p></div></div>
+    </div>
+  </div>
+
+  <div class="tab-panel mt-6 hidden" data-panel="psb-formulir">
+    <form id="form-psb" class="kartu p-6" onsubmit="return kirimPSB(event)">
+      <h2 class="text-2xl font-bold text-hijau">Formulir Pendaftaran Online</h2>
+      <p class="text-sm text-slate-500 mt-1">Kolom bertanda <span class="text-red-600 font-bold">*</span> wajib diisi. Foto berkas otomatis dikompres di HP Anda sebelum dikirim.</p>
+      <div class="grid sm:grid-cols-2 gap-4 mt-5">
+        <div><label class="lbl" for="psb-nama">Nama Lengkap Santri *</label><input class="input" id="psb-nama" required></div>
+        <div><label class="lbl" for="psb-nik">NIK Santri *</label><input class="input" id="psb-nik" inputmode="numeric" pattern="[0-9]{16}" title="NIK 16 digit angka" required></div>
+        <div><label class="lbl" for="psb-tempat">Tempat Lahir *</label><input class="input" id="psb-tempat" required></div>
+        <div><label class="lbl" for="psb-tgl">Tanggal Lahir *</label><input class="input" id="psb-tgl" type="date" required></div>
+        <div><label class="lbl" for="psb-jk">Jenis Kelamin *</label><select class="input" id="psb-jk" required><option value="">-- Pilih --</option><option>Laki-laki</option><option>Perempuan</option></select></div>
+        <div><label class="lbl" for="psb-jenjang">Jenjang yang Dituju *</label><select class="input" id="psb-jenjang" required><option value="">-- Pilih --</option><option>Madrasah Diniyah</option><option>SMP</option><option>MA</option><option>TPQ Raudlatul Ulum</option></select></div>
+        <div><label class="lbl" for="psb-ayah">Nama Ayah *</label><input class="input" id="psb-ayah" required></div>
+        <div><label class="lbl" for="psb-ibu">Nama Ibu *</label><input class="input" id="psb-ibu" required></div>
+        <div><label class="lbl" for="psb-wa">No. WhatsApp Orang Tua *</label><input class="input" id="psb-wa" inputmode="tel" placeholder="08xxxxxxxxxx" required></div>
+        <div><label class="lbl" for="psb-alamat">Alamat Lengkap *</label><textarea class="input" id="psb-alamat" rows="2" required></textarea></div>
+      </div>
+      <h3 class="font-bold text-hijau mt-6 mb-3">Unggah Berkas (foto/scan jelas) *</h3>
+      <div class="grid sm:grid-cols-3 gap-4">
+        <div><label class="lbl" for="psb-kk">Kartu Keluarga (KK) *</label><input class="input" id="psb-kk" type="file" accept="image/*,.pdf" required><p class="text-xs text-slate-500 mt-1" data-kompres-info></p></div>
+        <div><label class="lbl" for="psb-akta">Akta Kelahiran *</label><input class="input" id="psb-akta" type="file" accept="image/*,.pdf" required><p class="text-xs text-slate-500 mt-1" data-kompres-info></p></div>
+        <div><label class="lbl" for="psb-foto">Pas Foto Santri *</label><input class="input" id="psb-foto" type="file" accept="image/*" required><p class="text-xs text-slate-500 mt-1" data-kompres-info></p></div>
+      </div>
+      <p id="psb-status" class="text-sm font-semibold mt-4"></p>
+      <button id="psb-submit" type="submit" class="btn-emas font-bold px-8 py-3 rounded-full mt-4 w-full sm:w-auto">Kirim Pendaftaran</button>
+    </form>
+  </div>
+</section>
+
+<!-- ================= INFORMASI ================= -->
+<section id="page-informasi" class="halaman">
+  <h1 class="text-3xl sm:text-4xl font-bold text-hijau mt-8">Informasi</h1>
+  <div class="garis-emas my-4"></div>
+  <p class="text-slate-600 leading-relaxed max-w-3xl">Kabar terbaru, kajian, dan agenda Pondok Pesantren Sirojul Ulum As-Sarqowi.</p>
+  <div class="flex gap-2 overflow-x-auto pb-1 mt-4" id="filter-info">
+    <button class="tab-btn aktif" data-filter="Semua" onclick="filterInfo('Semua',this)">Semua</button>
+    <button class="tab-btn" data-filter="Berita" onclick="filterInfo('Berita',this)">Berita</button>
+  </div>
+  <div id="info-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+    <div class="kartu p-5 skeleton h-48"></div><div class="kartu p-5 skeleton h-48"></div><div class="kartu p-5 skeleton h-48"></div>
+  </div>
+
+  <h2 class="text-2xl sm:text-3xl font-bold text-hijau mt-12">Kalender Akademik &amp; Agenda Pesantren</h2>
+  <div class="garis-emas my-4"></div>
+  <p class="text-sm text-slate-500 mb-4">Diambil dinamis dari tabel <b>agenda_kalender</b> di Supabase (kategori: Libur / Sambangan / Ujian / Umum). Isi tabelnya untuk menampilkan jadwal kepulangan, sambangan, dan ujian.</p>
+  <div class="overflow-x-auto kartu"><table class="tabel">
+    <thead><tr><th>Tanggal</th><th>Kegiatan</th><th>Kategori</th><th>Keterangan</th></tr></thead>
+    <tbody id="agenda-body"><tr><td colspan="4" class="text-slate-500">Memuat agenda&hellip;</td></tr></tbody>
+  </table></div>
+</section>
+
+<!-- ================= GALERI ================= -->
+<section id="page-galeri" class="halaman">
+  <h1 class="text-3xl sm:text-4xl font-bold text-hijau mt-8">Galeri</h1>
+  <div class="garis-emas my-4"></div>
+  <p class="text-slate-600 leading-relaxed max-w-3xl">Dokumentasi foto dan video kajian Pondok Pesantren Sirojul Ulum As-Sarqowi. Ketuk foto untuk memperbesar.</p>
+  <div class="flex gap-2 overflow-x-auto pb-1 mt-4" id="filter-galeri">
+    <button class="tab-btn aktif" data-filter="Semua" onclick="filterGaleri('Semua',this)">Semua</button>
+    <button class="tab-btn" data-filter="Foto" onclick="filterGaleri('Foto',this)">Galeri Foto</button>
+    <button class="tab-btn" data-filter="Video" onclick="filterGaleri('Video',this)">Kajian (Video)</button>
+  </div>
+  <div id="galeri-list" class="grid grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+    <div class="kartu p-5 skeleton h-48"></div><div class="kartu p-5 skeleton h-48"></div><div class="kartu p-5 skeleton h-48"></div>
+  </div>
+</section>
+
+<!-- ================= ALUMNI ================= -->
+<section id="page-alumni" class="halaman">
+  <h1 class="text-3xl sm:text-4xl font-bold text-hijau mt-8">Ikatan Alumni Sirojul Ulum</h1>
+  <div class="garis-emas my-4"></div>
+  <p class="text-slate-600 leading-relaxed max-w-3xl">Wadah silaturahmi dan jejaring pengabdian alumni Pondok Pesantren Sirojul Ulum As-Sarqowi di masyarakat. Alumni yang belum terdata dipersilakan mengisi formulir di bawah ini &mdash; data tersimpan ke tabel <b>alumni</b> di Supabase.</p>
+  <form id="form-alumni" class="kartu p-6 mt-6" onsubmit="return kirimAlumni(event)">
+    <h2 class="text-2xl font-bold text-hijau">Formulir Pendataan Alumni</h2>
+    <div class="grid sm:grid-cols-2 gap-4 mt-5">
+      <div><label class="lbl" for="al-nama">Nama Lengkap *</label><input class="input" id="al-nama" required></div>
+      <div><label class="lbl" for="al-tahun">Tahun Lulus *</label><input class="input" id="al-tahun" inputmode="numeric" placeholder="contoh: 2015" required></div>
+      <div><label class="lbl" for="al-jenjang">Jenjang Terakhir di Pesantren *</label><select class="input" id="al-jenjang" required><option value="">-- Pilih --</option><option>Madrasah Diniyah</option><option>SMP</option><option>MA</option><option>TPQ Raudlatul Ulum</option></select></div>
+      <div><label class="lbl" for="al-domisili">Alamat Domisili Saat Ini *</label><input class="input" id="al-domisili" required></div>
+      <div><label class="lbl" for="al-profesi">Profesi / Kegiatan Saat Ini</label><input class="input" id="al-profesi" placeholder="contoh: Guru, Wiraswasta, Mahasiswa"></div>
+      <div><label class="lbl" for="al-wa">No. WhatsApp</label><input class="input" id="al-wa" inputmode="tel" placeholder="08xxxxxxxxxx"></div>
+    </div>
+    <p id="alumni-status" class="text-sm font-semibold mt-4"></p>
+    <button id="alumni-submit" type="submit" class="btn-emas font-bold px-8 py-3 rounded-full mt-4 w-full sm:w-auto">Simpan Data Alumni</button>
+  </form>
+</section>
+
+<!-- ================= KONTAK & DONASI ================= -->
+<section id="page-kontak" class="halaman">
+  <h1 class="text-3xl sm:text-4xl font-bold text-hijau mt-8">Kontak &amp; Donasi</h1>
+  <div class="garis-emas my-4"></div>
+  <div class="grid lg:grid-cols-2 gap-6 mt-2">
+    <div>
+      <div class="kartu overflow-hidden">
+        <iframe title="Peta lokasi Pondok Pesantren Sirojul Ulum As-Sarqowi" src="https://www.google.com/maps?q=Sonokembang%2C+Sepanjang%2C+Gondanglegi%2C+Kabupaten+Malang%2C+Jawa+Timur+65174&output=embed" class="w-full h-72 border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="p-5">
+          <h2 class="font-bold text-hijau text-lg">Alamat Pesantren</h2>
+          <p class="text-slate-700 text-sm leading-relaxed mt-1">Dusun Sonokembang RT. 01 RW. 04, Desa Sepanjang, Kecamatan Gondanglegi, Kabupaten Malang, Jawa Timur 65174</p>
+          <p class="text-sm mt-3"><b>Telepon / WhatsApp:</b> <a class="font-bold text-hijau underline" href="https://wa.me/6282335356582" target="_blank" rel="noopener">0823-3535-6582</a></p>
+          <p class="text-sm mt-1"><b>Yayasan:</b> Yayasan Darul Ilmi Sonokembang (berdiri 2015)</p>
+        </div>
+      </div>
+      <div class="kartu p-5 mt-4">
+        <h2 class="font-bold text-hijau text-lg">Media Sosial Resmi</h2>
+        <div class="flex flex-wrap gap-3 mt-3">
+          <a class="font-bold text-sm bg-red-600 text-white px-4 py-2 rounded-full" href="https://www.youtube.com/@darulilmi_sonokembang" target="_blank" rel="noopener">YouTube</a>
+          <a class="font-bold text-sm bg-gradient-to-r from-purple-600 to-pink-500 text-white px-4 py-2 rounded-full" href="https://www.instagram.com/ppsirojululumassarqowi/" target="_blank" rel="noopener">Instagram</a>
+          <a class="font-bold text-sm bg-black text-white px-4 py-2 rounded-full" href="https://www.tiktok.com/@ppsirojululumassarqowi" target="_blank" rel="noopener">TikTok</a>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="kartu p-6 bg-hijau text-white">
+        <h2 class="font-judul text-2xl font-bold">Wakaf &amp; Infaq Pengembangan</h2>
+        <p class="text-white/85 text-sm mt-2 leading-relaxed">Dukungan Anda membantu pengembangan gedung, asrama, dan pendidikan santri Pondok Pesantren Sirojul Ulum As-Sarqowi.</p>
+        <div id="rekening-box" class="bg-white/10 rounded-xl p-4 mt-4">
+          <p class="text-xs tracking-wide text-white/70 font-bold">REKENING WAKAF / INFAQ</p>
+          <p class="font-bold text-lg mt-1" id="rek-bank">[NAMA BANK]</p>
+          <p class="font-mono text-xl tracking-wider" id="rek-nomor">[NOMOR REKENING]</p>
+          <p class="text-sm text-white/85">a.n. <span id="rek-nama">[ATAS NAMA]</span></p>
+          <button class="btn-emas font-bold text-sm px-5 py-2.5 rounded-full mt-4" onclick="salinRekening()">Salin Nomor Rekening</button>
+        </div>
+        <p id="rek-note" class="text-xs text-white/70 mt-3">Nomor rekening di atas belum diisi oleh pengurus &mdash; tombol salin aktif setelah nomor rekening resmi dimasukkan oleh pengurus.</p>
+      </div>
+      <div class="kartu p-6 mt-4">
+        <h2 class="font-bold text-hijau text-lg">Hubungi Humas / Panitia PSB</h2>
+        <p class="text-sm text-slate-600 mt-1 leading-relaxed">Untuk pendaftaran, donasi, dan kerja sama, silakan hubungi panitia melalui WhatsApp. Jam layanan mengikuti jam kegiatan pesantren (sore 15.30&ndash;17.00 WIB).</p>
+        <a class="btn-emas inline-block font-bold px-6 py-3 rounded-full mt-4" href="https://wa.me/6282335356582?text=Assalamu%27alaikum%2C%20saya%20ingin%20bertanya%20tentang%20Pondok%20Pesantren%20Sirojul%20Ulum%20As-Sarqowi." target="_blank" rel="noopener">Chat WhatsApp Panitia</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-hijau-tua text-white no-print">
+  <div class="max-w-6xl mx-auto px-4 py-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+    <div>
+      <div class="flex items-center gap-3">
+        <img src="https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/site-assets/logo/logo-pesantren-sirojul-ulum-as-sarqowi.jpg" alt="Logo pesantren" class="w-14 h-14 rounded-full object-cover border-2 border-emas bg-white">
+        <p class="font-judul font-bold leading-tight">Pondok Pesantren<br>Sirojul Ulum As-Sarqowi</p>
+      </div>
+      <p class="text-sm text-white/75 mt-3 leading-relaxed">Mencetak generasi tafaqquh fiddin, berakhlakul karimah, dan berwawasan luas.</p>
+      <p class="font-arab text-xl text-[#E7C766] mt-3">&#1587;&#1585;&#1575;&#1580; &#1575;&#1604;&#1593;&#1604;&#1608;&#1605;</p>
+    </div>
+    <div>
+      <h3 class="font-bold text-[#E7C766]">Tautan Cepat</h3>
+      <ul class="text-sm space-y-2 mt-3 text-white/85">
+        <li><a class="hover:underline" href="#psb" onclick="goPage('psb');bukaTab('psb','formulir')">Formulir PSB Online</a></li>
+        <li><a class="hover:underline" href="#profil" onclick="goPage('profil')">Profil Pesantren</a></li>
+        <li><a class="hover:underline" href="#pendidikan" onclick="goPage('pendidikan')">Pendidikan</a></li>
+        <li><a class="hover:underline" href="#alumni" onclick="goPage('alumni')">Ikatan Alumni</a></li>
+        <li><a class="hover:underline" href="#kontak" onclick="goPage('kontak')">Kontak &amp; Donasi</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="font-bold text-[#E7C766]">Kontak</h3>
+      <p class="text-sm text-white/85 mt-3 leading-relaxed">Dusun Sonokembang RT. 01 RW. 04, Desa Sepanjang, Kecamatan Gondanglegi, Kabupaten Malang, Jawa Timur 65174</p>
+      <p class="text-sm text-white/85 mt-2">WA: <a class="underline" href="https://wa.me/6282335356582" target="_blank" rel="noopener">0823-3535-6582</a></p>
+      <p class="text-sm text-white/85 mt-1">Yayasan Darul Ilmi Sonokembang</p>
+    </div>
+    <div>
+      <h3 class="font-bold text-[#E7C766]">Media Sosial</h3>
+      <div class="flex flex-col gap-2 mt-3 text-sm">
+        <a class="hover:underline" href="https://www.youtube.com/@darulilmi_sonokembang" target="_blank" rel="noopener">YouTube &mdash; Darul Ilmi Sonokembang</a>
+        <a class="hover:underline" href="https://www.instagram.com/ppsirojululumassarqowi/" target="_blank" rel="noopener">Instagram &mdash; @ppsirojululumassarqowi</a>
+        <a class="hover:underline" href="https://www.tiktok.com/@ppsirojululumassarqowi" target="_blank" rel="noopener">TikTok &mdash; @ppsirojululumassarqowi</a>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 py-4 text-center text-xs text-white/60 px-4">&copy; <span id="tahun-footer"></span> Pondok Pesantren Sirojul Ulum As-Sarqowi &middot; Dusun Sonokembang, Sepanjang, Gondanglegi, Malang</div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a class="wa-float no-print" href="https://wa.me/6282335356582?text=Assalamu%27alaikum%2C%20saya%20ingin%20bertanya%20tentang%20PSB%20Pondok%20Pesantren%20Sirojul%20Ulum%20As-Sarqowi." target="_blank" rel="noopener" aria-label="Chat WhatsApp Panitia PSB">
+  <svg width="30" height="30" viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 2 6.5L4 29l7.7-2c1.8 1 3.9 1.5 6 1.5h.3c6.6 0 12-5.4 12-12S22.6 3 16 3zm0 24.2c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.6 1.2 1.2-4.5-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6 0-5.6 4.6-10.2 10.2-10.2S26.2 9.4 26.2 15 21.6 27.2 16 27.2zm5.6-7.6c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-.9 1.1c-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"/></svg>
+</a>
+
+<!-- ===== MODAL: Sambutan lengkap ===== -->
+<div id="modal-sambutan" class="modal-bg hidden no-print" onclick="if(event.target===this)tutupModal('modal-sambutan')">
+  <div class="modal-kartu">
+    <div class="modal-tutup"><button class="text-2xl px-3 py-1 bg-slate-100 rounded-full" onclick="tutupModal('modal-sambutan')">&times;</button></div>
+    <div class="px-6 pb-6 -mt-2">
+      <p class="font-arab text-2xl text-emas">&#1587;&#1585;&#1575;&#1580; &#1575;&#1604;&#1593;&#1604;&#1608;&#1605;</p>
+      <h2 class="text-2xl font-bold text-hijau mt-1">Sambutan Pengasuh &mdash; KH. Chofi</h2>
+      <div class="garis-emas my-4"></div>
+      <div class="leading-relaxed text-slate-700 space-y-3">
+        <p><i>Assalamu&rsquo;alaikum warahmatullahi wabarakatuh.</i></p>
+        <p>Nama &ldquo;Sirojul Ulum&rdquo; kami pilih dengan harapan: ilmu menjadi pelita yang menerangi jalan santri, keluarga, dan masyarakat. Sejak pesantren ini berdiri pada 4 Januari 2002, kami berkhidmat membimbing santri menuntut ilmu agama dengan sungguh-sungguh, berakhlak karimah, dan peduli terhadap sesama serta lingkungan.</p>
+        <p>Setiap sore dan malam, santri duduk mengaji bersama para ustaz dan ustazah. Siang harinya mereka menempuh pendidikan formal, dan anak-anak belajar Al-Qur&rsquo;an di TPQ Raudlatul Ulum. Semua itu kami jalankan di bawah naungan Yayasan Darul Ilmi Sonokembang, dengan dukungan para donatur dan masyarakat Sepanjang.</p>
+        <p>Kami menyambut dengan hangat putra-putri Bapak/Ibu yang ingin menuntut ilmu di pesantren ini. Semoga Allah memberkahi langkah kita semua.</p>
+        <p><i>Wassalamu&rsquo;alaikum warahmatullahi wabarakatuh.</i></p>
+        <p class="font-bold text-hijau">KH. Chofi<br><span class="font-normal text-sm text-slate-500">Pendiri &amp; Pengasuh Pondok Pesantren Sirojul Ulum As-Sarqowi</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL: Artikel / Berita ===== -->
+<div id="modal-artikel" class="modal-bg hidden no-print" onclick="if(event.target===this)tutupModal('modal-artikel')">
+  <div class="modal-kartu">
+    <div class="modal-tutup"><button class="text-2xl px-3 py-1 bg-slate-100 rounded-full" onclick="tutupModal('modal-artikel')">&times;</button></div>
+    <div class="px-6 pb-6 -mt-2" id="artikel-isi"></div>
+  </div>
+</div>
+
+<!-- ===== MODAL: Sukses PSB + Kartu Bukti ===== -->
+<div id="modal-sukses" class="modal-bg hidden no-print" onclick="if(event.target===this)tutupModal('modal-sukses')">
+  <div class="modal-kartu">
+    <div class="modal-tutup"><button class="text-2xl px-3 py-1 bg-slate-100 rounded-full" onclick="tutupModal('modal-sukses')">&times;</button></div>
+    <div class="px-6 pb-6 -mt-2">
+      <p class="text-4xl text-center">&#127881;</p>
+      <h2 class="text-2xl font-bold text-hijau text-center mt-2">Pendaftaran Berhasil!</h2>
+      <p class="text-center text-slate-600 text-sm mt-1">Simpan Nomor Pendaftaran Anda dan konfirmasi ke panitia.</p>
+      <div id="kartu-cetak" class="border-2 border-emas rounded-xl p-5 mt-5 bg-white">
+        <div class="flex items-center gap-3 border-b-2 border-emas pb-3">
+          <img src="https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/site-assets/logo/logo-pesantren-sirojul-ulum-as-sarqowi.jpg" alt="Logo" class="w-14 h-14 rounded-full object-cover border border-emas">
+          <div><p class="font-judul font-bold text-hijau leading-tight">Kartu Bukti Pendaftaran Santri Baru</p><p class="text-xs text-slate-500">Pondok Pesantren Sirojul Ulum As-Sarqowi &middot; Gondanglegi, Malang</p></div>
+        </div>
+        <div class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm mt-4">
+          <p class="text-slate-500">No. Pendaftaran</p><p class="font-extrabold text-hijau" id="cetak-no">-</p>
+          <p class="text-slate-500">Nama Santri</p><p class="font-bold" id="cetak-nama">-</p>
+          <p class="text-slate-500">Tempat, Tgl. Lahir</p><p id="cetak-ttl">-</p>
+          <p class="text-slate-500">Jenis Kelamin</p><p id="cetak-jk">-</p>
+          <p class="text-slate-500">Jenjang</p><p id="cetak-jenjang">-</p>
+          <p class="text-slate-500">Orang Tua</p><p id="cetak-ortu">-</p>
+          <p class="text-slate-500">No. WhatsApp</p><p id="cetak-wa">-</p>
+          <p class="text-slate-500">Tanggal Daftar</p><p id="cetak-tgl">-</p>
+        </div>
+        <p class="text-xs text-slate-500 mt-4 border-t pt-3">Tunjukkan kartu ini saat verifikasi berkas ke panitia PSB. Status awal: <b>Belum Diverifikasi</b>.</p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3 mt-5">
+        <button class="btn-emas font-bold px-5 py-3 rounded-full flex-1" onclick="unduhKartuPDF()">Unduh Kartu Bukti (PDF)</button>
+        <a id="btn-wa-konfirmasi" class="font-bold px-5 py-3 rounded-full flex-1 text-center text-white" style="background:#25D366" href="#" target="_blank" rel="noopener">Konfirmasi ke Panitia via WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL: Lightbox galeri ===== -->
+<div id="modal-lightbox" class="modal-bg hidden no-print" onclick="tutupModal('modal-lightbox')">
+  <div class="modal-kartu" style="max-width:820px">
+    <div class="modal-tutup"><button class="text-2xl px-3 py-1 bg-slate-100 rounded-full" onclick="tutupModal('modal-lightbox')">&times;</button></div>
+    <img id="lightbox-img" src="" alt="" class="w-full rounded-b-2xl -mt-2">
+    <p id="lightbox-cap" class="font-bold text-center py-4 px-4"></p>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden no-print"></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
