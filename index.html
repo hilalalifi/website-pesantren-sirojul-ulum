@@ -162,23 +162,20 @@
       <div class="dropdown">
         <a href="#pendidikan" class="nav-link" data-nav="pendidikan" onclick="goPage('pendidikan')">Pendidikan &#9662;</a>
         <div class="dropdown-menu">
-          <a href="#pendidikan" onclick="goPage('pendidikan');scrollKe('jenjang-madin')">Madrasah Diniyah</a>
-          <a href="#pendidikan" onclick="goPage('pendidikan');scrollKe('jenjang-smp')">SMP</a>
-          <a href="#pendidikan" onclick="goPage('pendidikan');scrollKe('jenjang-ma')">MA</a>
-          <a href="#pendidikan" onclick="goPage('pendidikan');scrollKe('jenjang-tpq')">TPQ Raudlatul Ulum</a>
+          <a href="#pendidikan" onclick="goPage('pendidikan');bukaTab('pendidikan','madin')">Madrasah Diniyah</a>
+          <a href="#pendidikan" onclick="goPage('pendidikan');bukaTab('pendidikan','smp')">SMP</a>
+          <a href="#pendidikan" onclick="goPage('pendidikan');bukaTab('pendidikan','ma')">MA</a>
+          <a href="#pendidikan" onclick="goPage('pendidikan');bukaTab('pendidikan','tpq')">TPQ Raudlatul Ulum</a>
+          <a href="#pendidikan" onclick="goPage('pendidikan');bukaTab('pendidikan','tatib')">Tata Tertib &amp; Adab</a>
         </div>
       </div>
       <div class="dropdown">
-        <a href="#kesantrian" class="nav-link" data-nav="kesantrian" onclick="goPage('kesantrian')">Kesantrian &#9662;</a>
+        <a href="#informasi" class="nav-link" data-nav="informasi" onclick="goPage('informasi')">Informasi &#9662;</a>
         <div class="dropdown-menu">
-          <a href="#kesantrian" onclick="goPage('kesantrian');bukaTab('kesantrian','harian')">Jadwal Kegiatan Harian</a>
-          <a href="#kesantrian" onclick="goPage('kesantrian');bukaTab('kesantrian','madin')">Jadwal Madrasah Diniyah</a>
-          <a href="#kesantrian" onclick="goPage('kesantrian');bukaTab('kesantrian','tpq')">Jadwal TPQ</a>
-          <a href="#kesantrian" onclick="goPage('kesantrian');bukaTab('kesantrian','tatib')">Tata Tertib &amp; Adab</a>
+          <a href="#informasi" onclick="goPage('informasi')">Berita &amp; Kegiatan</a>
+          <a href="#galeri" onclick="goPage('galeri')">Galeri</a>
         </div>
       </div>
-      <a href="#informasi" class="nav-link" data-nav="informasi" onclick="goPage('informasi')">Informasi</a>
-      <a href="#galeri" class="nav-link" data-nav="galeri" onclick="goPage('galeri')">Galeri</a>
       <a href="#alumni" class="nav-link" data-nav="alumni" onclick="goPage('alumni')">Alumni</a>
       <a href="#kontak" class="nav-link" data-nav="kontak" onclick="goPage('kontak')">Kontak &amp; Donasi</a>
     </nav>
@@ -333,61 +330,39 @@
   <h1 class="text-3xl sm:text-4xl font-bold text-hijau mt-8">Pendidikan</h1>
   <div class="garis-emas my-4"></div>
   <p class="text-slate-600 leading-relaxed max-w-3xl">Sistem pendidikan pesantren memadukan kajian keagamaan tradisional dengan pendidikan formal dan pembinaan Al-Qur&rsquo;an sejak dini.</p>
-
-  <div id="jenjang-madin" class="kartu p-6 mt-6 scroll-mt-28">
-    <h2 class="text-2xl font-bold text-hijau">Madrasah Diniyah</h2>
-    <p class="mt-2 text-slate-700 leading-relaxed">Kajian kitab kuning dan ilmu-ilmu keislaman yang dilaksanakan rutin setiap hari: <b>sore 15.30&ndash;17.00 WIB</b> dan <b>malam 19.00&ndash;20.00 WIB</b>. Dibimbing 7 tenaga pendidik (4 ustaz dan 3 ustazah) untuk 60 santri mukim maupun non-mukim (30 putra, 30 putri).</p>
-  </div>
-  <div id="jenjang-smp" class="kartu p-6 mt-4 scroll-mt-28">
-    <h2 class="text-2xl font-bold text-hijau">SMP</h2>
-    <p class="mt-2 text-slate-700 leading-relaxed">Jenjang pendidikan formal tingkat SMP yang terpadu dengan kehidupan pesantren &mdash; santri menempuh pendidikan formal di siang hari dan kajian diniyah di sore serta malam hari.</p>
-  </div>
-  <div id="jenjang-ma" class="kartu p-6 mt-4 scroll-mt-28">
-    <h2 class="text-2xl font-bold text-hijau">MA (Madrasah Aliyah)</h2>
-    <p class="mt-2 text-slate-700 leading-relaxed">Jenjang pendidikan formal tingkat MA bagi santri yang melanjutkan pendalaman ilmu agama sekaligus pendidikan umum setingkat SMA.</p>
-  </div>
-  <div id="jenjang-tpq" class="kartu p-6 mt-4 scroll-mt-28">
-    <h2 class="text-2xl font-bold text-hijau">Taman Pendidikan Al-Qur&rsquo;an (TPQ) Raudlatul Ulum</h2>
-    <p class="mt-2 text-slate-700 leading-relaxed">Lembaga pendidikan nonformal pembinaan baca-tulis Al-Qur&rsquo;an dan penanaman dasar nilai keislaman sejak dini. Berdiri <b>15 Februari 2004</b>, NSTPQ <b>411235071529</b>, di bawah naungan Yayasan Darul Ilmi Sonokembang. Kepala TPQ: <b>Ibu Nyai Masruroh</b>. Didukung 12 tenaga pendidik (2 ustaz, 10 ustazah) yang membimbing <b>81 santri</b> (51 putra, 30 putri). Pembelajaran terbagi dalam beberapa kelas sesuai jenjang kemampuan santri, setiap hari <b>15.30&ndash;17.00 WIB</b>.</p>
-  </div>
-</section>
-
-<!-- ================= KESANTRIAN ================= -->
-<section id="page-kesantrian" class="halaman">
-  <h1 class="text-3xl sm:text-4xl font-bold text-hijau mt-8">Kesantrian</h1>
-  <div class="garis-emas my-4"></div>
-  <div class="flex gap-2 overflow-x-auto pb-1" data-tabgroup="kesantrian">
-    <button class="tab-btn aktif" data-tab="harian" onclick="bukaTab('kesantrian','harian')">Jadwal Harian</button>
-    <button class="tab-btn" data-tab="madin" onclick="bukaTab('kesantrian','madin')">Jadwal Madrasah Diniyah</button>
-    <button class="tab-btn" data-tab="tpq" onclick="bukaTab('kesantrian','tpq')">Jadwal TPQ</button>
-    <button class="tab-btn" data-tab="tatib" onclick="bukaTab('kesantrian','tatib')">Tata Tertib &amp; Adab</button>
+  <div class="flex gap-2 overflow-x-auto pb-1 mt-4" data-tabgroup="pendidikan">
+    <button class="tab-btn aktif" data-tab="madin" onclick="bukaTab('pendidikan','madin')">Madrasah Diniyah</button>
+    <button class="tab-btn" data-tab="smp" onclick="bukaTab('pendidikan','smp')">SMP</button>
+    <button class="tab-btn" data-tab="ma" onclick="bukaTab('pendidikan','ma')">MA</button>
+    <button class="tab-btn" data-tab="tpq" onclick="bukaTab('pendidikan','tpq')">TPQ Raudlatul Ulum</button>
+    <button class="tab-btn" data-tab="tatib" onclick="bukaTab('pendidikan','tatib')">Tata Tertib &amp; Adab</button>
   </div>
 
-  <div class="tab-panel mt-6" data-panel="kesantrian-harian">
-    <div class="overflow-x-auto kartu"><table class="tabel">
-      <tr><th>Waktu</th><th>Kegiatan</th><th>Keterangan</th></tr>
-      <tr><td class="font-bold">15.30&ndash;17.00</td><td>Kajian Madrasah Diniyah (sore)</td><td>Seluruh santri &mdash; terverifikasi dari dokumen bahan</td></tr>
-      <tr><td class="font-bold">15.30&ndash;17.00</td><td>Mengaji TPQ Raudlatul Ulum</td><td>Santri TPQ, kelas per jenjang kemampuan</td></tr>
-      <tr><td class="font-bold">19.00&ndash;20.00</td><td>Kajian Madrasah Diniyah (malam)</td><td>Seluruh santri &mdash; terverifikasi dari dokumen bahan</td></tr>
-      <tr><td>&mdash;</td><td>Kegiatan ibadah &amp; pembiasaan harian lainnya</td><td class="text-slate-500">Belum diisi &mdash; minta jadwal lengkap dari pengurus sebelum diumumkan</td></tr>
-    </table></div>
-    <p class="text-sm text-slate-500 mt-3">Hanya jam kajian di atas yang tercantum di dokumen bahan. Jadwal salat berjamaah, tahajud, piket, dan kegiatan lain jangan dikarang &mdash; lengkapi dari pengurus.</p>
+  <div class="tab-panel mt-6" data-panel="pendidikan-madin">
+    <div id="jenjang-madin" class="kartu p-6">
+      <h2 class="text-2xl font-bold text-hijau">Madrasah Diniyah</h2>
+      <p class="mt-2 text-slate-700 leading-relaxed">Kajian kitab kuning dan ilmu-ilmu keislaman yang dilaksanakan rutin setiap hari: <b>sore 15.30&ndash;17.00 WIB</b> dan <b>malam 19.00&ndash;20.00 WIB</b>. Dibimbing 7 tenaga pendidik (4 ustaz dan 3 ustazah) untuk 60 santri mukim maupun non-mukim (30 putra, 30 putri).</p>
+    </div>
   </div>
-  <div class="tab-panel mt-6 hidden" data-panel="kesantrian-madin">
-    <div class="overflow-x-auto kartu"><table class="tabel">
-      <tr><th>Hari</th><th>Sore (15.30&ndash;17.00)</th><th>Malam (19.00&ndash;20.00)</th></tr>
-      <tr><td class="font-bold">Senin&ndash;Sabtu</td><td>Kajian kitab kuning</td><td>Kajian kitab kuning</td></tr>
-      <tr><td class="font-bold">Ahad</td><td class="text-slate-500">Libur / kegiatan khusus</td><td class="text-slate-500">Libur / kegiatan khusus</td></tr>
-    </table></div>
-    <p class="text-sm text-slate-500 mt-3">Pembagian kitab per hari dan per kelas belum ada di dokumen bahan &mdash; lengkapi dari pengurus.</p>
+  <div class="tab-panel mt-6 hidden" data-panel="pendidikan-smp">
+    <div id="jenjang-smp" class="kartu p-6">
+      <h2 class="text-2xl font-bold text-hijau">SMP</h2>
+      <p class="mt-2 text-slate-700 leading-relaxed">Jenjang pendidikan formal tingkat SMP yang terpadu dengan kehidupan pesantren &mdash; santri menempuh pendidikan formal di siang hari dan kajian diniyah di sore serta malam hari.</p>
+    </div>
   </div>
-  <div class="tab-panel mt-6 hidden" data-panel="kesantrian-tpq">
-    <div class="overflow-x-auto kartu"><table class="tabel">
-      <tr><th>Hari</th><th>Waktu</th><th>Kegiatan</th></tr>
-      <tr><td class="font-bold">Setiap hari</td><td>15.30&ndash;17.00 WIB</td><td>Mengaji Al-Qur&rsquo;an &amp; dasar keislaman, kelas per jenjang kemampuan</td></tr>
-    </table></div>
+  <div class="tab-panel mt-6 hidden" data-panel="pendidikan-ma">
+    <div id="jenjang-ma" class="kartu p-6">
+      <h2 class="text-2xl font-bold text-hijau">MA (Madrasah Aliyah)</h2>
+      <p class="mt-2 text-slate-700 leading-relaxed">Jenjang pendidikan formal tingkat MA bagi santri yang melanjutkan pendalaman ilmu agama sekaligus pendidikan umum setingkat SMA.</p>
+    </div>
   </div>
-  <div class="tab-panel mt-6 hidden" data-panel="kesantrian-tatib">
+  <div class="tab-panel mt-6 hidden" data-panel="pendidikan-tpq">
+    <div id="jenjang-tpq" class="kartu p-6">
+      <h2 class="text-2xl font-bold text-hijau">Taman Pendidikan Al-Qur&rsquo;an (TPQ) Raudlatul Ulum</h2>
+      <p class="mt-2 text-slate-700 leading-relaxed">Lembaga pendidikan nonformal pembinaan baca-tulis Al-Qur&rsquo;an dan penanaman dasar nilai keislaman sejak dini. Berdiri <b>15 Februari 2004</b>, NSTPQ <b>411235071529</b>, di bawah naungan Yayasan Darul Ilmi Sonokembang. Kepala TPQ: <b>Ibu Nyai Masruroh</b>. Didukung 12 tenaga pendidik (2 ustaz, 10 ustazah) yang membimbing <b>81 santri</b> (51 putra, 30 putri). Pembelajaran terbagi dalam beberapa kelas sesuai jenjang kemampuan santri, setiap hari <b>15.30&ndash;17.00 WIB</b>.</p>
+    </div>
+  </div>
+  <div class="tab-panel mt-6 hidden" data-panel="pendidikan-tatib">
     <div class="kartu p-6 leading-relaxed text-slate-700">
       <h2 class="text-2xl font-bold text-hijau">Tata Tertib &amp; Adab Santri</h2>
       <ul class="list-disc pl-5 mt-3 space-y-2">

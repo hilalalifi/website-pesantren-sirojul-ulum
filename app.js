@@ -31,14 +31,15 @@ function toast(pesan){
 }
 
 /* ---------------- Navigasi SPA (hash routing) ---------------- */
-var HALAMAN = ['beranda','profil','pendidikan','kesantrian','psb','informasi','galeri','alumni','kontak'];
+var HALAMAN = ['beranda','profil','pendidikan','psb','informasi','galeri','alumni','kontak'];
 function goPage(page){
   if (HALAMAN.indexOf(page) === -1) page = 'beranda';
   HALAMAN.forEach(function(p){
     var el = $('page-' + p); if (el) el.classList.toggle('aktif', p === page);
   });
+  var navPage = page === 'galeri' ? 'informasi' : page; /* Galeri adalah sub menu Informasi */
   document.querySelectorAll('[data-nav]').forEach(function(a){
-    a.classList.toggle('aktif', a.getAttribute('data-nav') === page);
+    a.classList.toggle('aktif', a.getAttribute('data-nav') === navPage);
   });
   if (location.hash !== '#' + page) history.replaceState(null, '', '#' + page);
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -61,12 +62,14 @@ function tutupModal(id){ $(id).classList.add('hidden'); document.body.style.over
 (function isiDrawer(){
   var tautan = [
     ['Beranda','beranda'], ['Profil','profil'], ['Pendidikan','pendidikan'],
-    ['Kesantrian','kesantrian'],
-    ['Informasi','informasi'], ['Galeri','galeri'], ['Alumni','alumni'], ['Kontak & Donasi','kontak']
+    ['Informasi','informasi'], ['Galeri','galeri',1], ['Alumni','alumni'], ['Kontak & Donasi','kontak']
   ];
   $('drawer-links').innerHTML = tautan.map(function(t){
-    return '<a href="#' + t[1] + '" class="py-2.5 border-b border-slate-100" ' +
-      'onclick="toggleDrawer(false);goPage(\'' + t[1] + '\')">' + t[0] + '</a>';
+    var sub = !!t[2];
+    var cls = sub ? 'py-2 border-b border-slate-100 pl-5 text-sm text-slate-500' : 'py-2.5 border-b border-slate-100';
+    var lbl = sub ? '└ ' + t[0] : t[0];
+    return '<a href="#' + t[1] + '" class="' + cls + '" ' +
+      'onclick="toggleDrawer(false);goPage(\'' + t[1] + '\')">' + lbl + '</a>';
   }).join('');
 })();
 
