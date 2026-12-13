@@ -167,7 +167,7 @@ function renderKabar(){
   if (!tiga.length) {
     el.innerHTML = '<div class="kartu p-6 sm:col-span-2 lg:col-span-3 text-center text-slate-500">' +
       '<p class="font-bold text-hijau">Belum ada kabar yang diterbitkan.</p>' +
-      '<p class="text-sm mt-1">Panitia mengisi kabar terbaru di tabel <b>berita_galeri</b> (kolom Kategori: Berita/Kajian/Galeri) &mdash; situs menampilkan 3 terbaru secara otomatis.</p></div>';
+      '<p class="text-sm mt-1">Kabar dan kegiatan terbaru pesantren akan tampil di halaman ini.</p></div>';
     return;
   }
   el.innerHTML = tiga.map(function(b, i){ return kartuBerita(b, i); }).join('');
@@ -182,7 +182,7 @@ function renderInfo(){
   if (!tampil.length) {
     el.innerHTML = '<div class="kartu p-6 sm:col-span-2 lg:col-span-3 text-center text-slate-500">' +
       '<p class="font-bold text-hijau">Belum ada konten pada filter ini.</p>' +
-      '<p class="text-sm mt-1">Panitia mengisi kabar terbaru di tabel <b>berita_galeri</b> (kolom Kategori: Berita/Kegiatan).</p></div>';
+      '<p class="text-sm mt-1">Kabar pada kategori ini akan tampil di halaman ini.</p></div>';
     return;
   }
   el.innerHTML = tampil.map(function(b){
@@ -250,7 +250,7 @@ function renderGaleri(){
   if (!tampil.length) {
     el.innerHTML = '<div class="kartu p-6 col-span-full text-center text-slate-500">' +
       '<p class="font-bold text-hijau">Belum ada konten pada filter ini.</p>' +
-      '<p class="text-sm mt-1">Foto galeri berasal dari aset pesantren; video Kajian diisi di tabel <b>berita_galeri</b> (kolom Kategori: Kajian).</p></div>';
+      '<p class="text-sm mt-1">Foto dan video kegiatan pesantren akan tampil di halaman ini.</p></div>';
     return;
   }
   el.innerHTML = tampil.map(function(x){
@@ -269,7 +269,7 @@ function renderAgenda(){
   var tb = $('agenda-body');
   var a = DATA.agenda || [];
   if (!a.length) {
-    tb.innerHTML = '<tr><td colspan="4" class="text-slate-500">Belum ada agenda. Panitia mengisi tabel <b>agenda_kalender</b> (Libur / Sambangan / Ujian / Umum).</td></tr>';
+    tb.innerHTML = '<tr><td colspan="4" class="text-slate-500">Belum ada agenda yang diterbitkan.</td></tr>';
     return;
   }
   tb.innerHTML = a.map(function(x){
@@ -360,7 +360,7 @@ function base64KeBlob(b64, mime){
 }
 function kirimPSBKeSupabase(form, berkas){
   if (!supabaseClient) {
-    return Promise.reject(new Error('Layanan pendaftaran belum terhubung (isi konfigurasi Supabase di config.js).'));
+    return Promise.reject(new Error('Layanan pendaftaran belum terhubung. Silakan hubungi panitia PSB.'));
   }
   var wajib = ['nama', 'nik', 'tempatLahir', 'tanggalLahir', 'jenisKelamin',
     'jenjang', 'namaAyah', 'namaIbu', 'noWa', 'alamat'];
@@ -526,7 +526,7 @@ function kirimAlumni(e){
     profesi: $('al-profesi').value.trim(), noWa: $('al-wa').value.trim() };
   if (!supabaseClient) {
     btn.disabled = false; btn.textContent = 'Simpan Data Alumni';
-    status.textContent = 'Layanan belum terhubung (isi konfigurasi Supabase di config.js).';
+    status.textContent = 'Layanan belum terhubung. Silakan hubungi panitia.';
     status.className = 'text-sm font-semibold mt-4 text-red-600';
     return false;
   }
