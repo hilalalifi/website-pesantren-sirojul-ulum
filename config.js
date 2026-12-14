@@ -14,7 +14,7 @@
 
 /* --- Kunci Supabase (placeholder — isi dari dashboard proyek) --- */
 var SUPABASE_URL = 'https://prbnetgagviszdxqxlcw.supabase.co';
-var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InByYm5ldGdhZ3Zpc3pkeHF4bGN3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5OTIwNTEsImV4cCI6MjExMTU2ODA1MX0.Q1UYXbqMaWq83THURnqmuU-xrC5PRjij-XM_59PXF30';
+var SUPABASE_ANON_KEY = 'sb_publishable_gYwzgsO79t3_BfM2ZiXF3Q_9J8TFLxj';
 
 /* --- ASSETS: semua URL media situs --------------------------------------
    URL publik Supabase Storage (bucket "site-assets", proyek
