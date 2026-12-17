@@ -66,9 +66,9 @@ var CFG = {
   waAdmin: '6282335356582',
   /* [ISI DULU] Rekening wakaf/infaq — jangan isi nomor karangan. */
   rekening: {
-    bank: '[NAMA BANK]',
-    nomor: '[NOMOR REKENING]',
-    atasNama: '[ATAS NAMA]'
+    bank: '',
+    nomor: '',
+    atasNama: ''
   },
   sosmed: {
     youtube: 'https://www.youtube.com/@darulilmi_sonokembang',
