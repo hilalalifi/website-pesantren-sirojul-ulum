@@ -5,7 +5,7 @@
    alumni dikirim lewat Supabase JS client. CFG dan kunci Supabase berasal
    dari config.js. Tidak ada lagi pemanggilan Apps Script.
    ========================================================================== */
-var DATA = { stats: {}, berita: [], agenda: [] };
+var DATA = { stats: {}, berita: [], agenda: [], galeriFoto: null, rekening: null };
 var PSB_TERAKHIR = null;
 var FILTER_AKTIF = 'Semua';
 
@@ -96,9 +96,14 @@ function muatData(){
     supabaseClient.from('agenda_kalender')
       .select('tanggal_mulai, tanggal_selesai, kategori, nama_kegiatan, keterangan')
       .order('tanggal_mulai', { ascending: true }),
-    supabaseClient.from('pengaturan_statistik').select('kunci, nilai')
+    supabaseClient.from('pengaturan_statistik').select('kunci, nilai'),
+    supabaseClient.from('galeri_assets')
+      .select('storage_path, judul, kategori, urutan')
+      .eq('peran', 'galeri').order('urutan', { ascending: true }),
+    supabaseClient.from('site_config').select('kunci, nilai')
+      .in('kunci', ['rekening_bank', 'rekening_nomor', 'rekening_atas_nama'])
   ]).then(function(hasil){
-    var b = hasil[0], a = hasil[1], s = hasil[2];
+    var b = hasil[0], a = hasil[1], s = hasil[2], g = hasil[3], r = hasil[4];
     if (b.error) throw b.error;
     if (a.error) throw a.error;
     DATA.berita = (b.data || []).map(function(r){
@@ -112,7 +117,18 @@ function muatData(){
     });
     DATA.stats = {};
     (s.data || []).forEach(function(r){ if (r.kunci) DATA.stats[r.kunci] = r.nilai; });
-    renderStatistik(); renderKabar(); renderInfo(); renderGaleri(); renderAgenda();
+    /* Galeri & rekening dikelola lewat CMS (admin.html). Bila gagal dimuat,
+       situs tetap memakai daftar foto bawaan config.js dan arahan WhatsApp. */
+    if (!g.error && g.data && g.data.length) DATA.galeriFoto = g.data;
+    if (!r.error && r.data) {
+      var rek = {};
+      r.data.forEach(function(x){ rek[x.kunci] = (x.nilai || '').trim(); });
+      if (rek.rekening_bank && rek.rekening_nomor && rek.rekening_atas_nama &&
+          rek.rekening_nomor.indexOf('[') !== 0) {
+        DATA.rekening = { bank: rek.rekening_bank, nomor: rek.rekening_nomor, atasNama: rek.rekening_atas_nama };
+      }
+    }
+    renderStatistik(); renderKabar(); renderInfo(); renderGaleriBeranda(); renderGaleri(); renderAgenda(); tampilkanRekening();
   }).catch(function(err){
     tampilkanKosong();
     console.error('muatData Supabase gagal:', err);
@@ -215,14 +231,24 @@ function bukaLightbox(src, cap){
 }
 
 /* Galeri di Beranda (6 foto pertama dari aset asli) */
-(function renderGaleriBeranda(){
-  var g = (CFG.galeri || []).slice(0, 6);
+function sumberGaleri(){
+  if (DATA.galeriFoto && DATA.galeriFoto.length) {
+    return DATA.galeriFoto.map(function(g){
+      return { url: SUPABASE_URL + '/storage/v1/object/public/site-assets/' + g.storage_path,
+        judul: g.judul || '', kategori: g.kategori || '' };
+    });
+  }
+  return CFG.galeri || [];
+}
+function renderGaleriBeranda(){
+  var g = sumberGaleri().slice(0, 6);
   $('galeri-beranda').innerHTML = g.map(function(x){
     return '<figure class="galeri-item" onclick="bukaLightbox(\'' + x.url + '\',\'' + esc(x.judul).replace(/'/g, "\\'") + '\')">' +
       '<img src="' + esc(x.url) + '" alt="' + esc(x.judul) + '" loading="lazy">' +
       '<figcaption>' + esc(x.judul) + '</figcaption></figure>';
   }).join('');
-})();
+}
+renderGaleriBeranda();
 
 /* Galeri foto + video Kajian (halaman Galeri) */
 var FILTER_GALERI = 'Semua';
@@ -235,7 +261,7 @@ function filterGaleri(f, btn){
 }
 function renderGaleri(){
   var el = $('galeri-list'); if (!el) return;
-  var foto = (CFG.galeri || []).map(function(g){
+  var foto = sumberGaleri().map(function(g){
     return { jenis: 'Foto', judul: g.judul, media: g.url };
   });
   var fotoBerita = (DATA.berita || []).filter(function(b){ return b.kategori === 'Galeri'; }).map(function(b){
@@ -562,9 +588,24 @@ function kirimAlumni(e){
   return false;
 }
 
-/* ---------------- Rekening: salin nomor ---------------- */
+/* ---------------- Rekening wakaf (diisi admin lewat CMS) ---------------- */
+function tampilkanRekening(){
+  var box = $('rekening-box'), wa = $('wakaf-wa');
+  if (!box || !wa) return;
+  if (DATA.rekening) {
+    $('rek-bank').textContent = DATA.rekening.bank;
+    $('rek-nomor').textContent = DATA.rekening.nomor;
+    $('rek-nama').textContent = DATA.rekening.atasNama;
+    box.classList.remove('hidden');
+    wa.classList.add('hidden');
+  } else {
+    box.classList.add('hidden');
+    wa.classList.remove('hidden');
+  }
+}
 function salinRekening(){
-  var nomor = (CFG.rekening && CFG.rekening.nomor) || '';
+  var nomor = (DATA.rekening && DATA.rekening.nomor) ||
+    (CFG.rekening && CFG.rekening.nomor) || '';
   if (!nomor || nomor.indexOf('[') === 0) {
     toast('Nomor rekening belum diisi pengurus.');
     return;
