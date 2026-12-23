@@ -216,9 +216,9 @@ function renderKabar(){
 
   /* --- Ponsel & tablet: kartu geser (carousel) dengan titik penanda --- */
   var kartuPonsel = empat.map(function(b){
-    return '<article class="snap-center flex-none w-[94%] sm:w-[70%] bg-white rounded-2xl p-4 flex gap-4 cursor-pointer shadow-sm" onclick="bukaArtikel(' + idx(b) + ')">' +
-      gambarKabar(b, 'w-[38%] flex-none aspect-[4/5] object-cover rounded-xl') +
-      '<div class="min-w-0 flex flex-col">' +
+    return '<article class="snap-center flex-none w-[94%] sm:w-[70%] bg-white rounded-2xl p-4 flex flex-col cursor-pointer shadow-sm" onclick="bukaArtikel(' + idx(b) + ')">' +
+      gambarKabar(b, 'w-full aspect-[16/9] object-cover rounded-xl') +
+      '<div class="min-w-0 flex flex-col flex-1 pt-4">' +
         '<div class="flex items-center gap-3 flex-wrap">' +
           '<span class="bg-hijau text-white text-xs font-bold px-3 py-1 rounded-full">' + esc(b.kategori || 'Umum') + '</span>' +
           '<span class="text-sm">' + tanggal(b) + '</span>' +
