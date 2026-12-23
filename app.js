@@ -324,12 +324,35 @@ function sumberGaleri(){
   return CFG.galeri || [];
 }
 function renderGaleriBeranda(){
-  var g = sumberGaleri().slice(0, 6);
-  $('galeri-beranda').innerHTML = g.map(function(x){
-    return '<figure class="galeri-item" onclick="bukaLightbox(\'' + x.url + '\',\'' + esc(x.judul).replace(/'/g, "\\'") + '\')">' +
+  var semua = sumberGaleri();
+  function figur(x, kelas){
+    return '<figure class="galeri-item ' + kelas + '" onclick="bukaLightbox(\'' + x.url + '\',\'' + esc(x.judul).replace(/'/g, "\\'") + '\')">' +
       '<img src="' + esc(x.url) + '" alt="' + esc(x.judul) + '" loading="lazy">' +
       '<figcaption>' + esc(x.judul) + '</figcaption></figure>';
-  }).join('');
+  }
+  /* Ponsel: 5 foto terbaru digeser menyamping dengan titik penanda */
+  var lima = semua.slice(0, 5);
+  var ponsel = '<div class="md:hidden">' +
+    '<div id="galeri-geser" class="kabar-scroll flex gap-4 overflow-x-auto snap-x snap-mandatory pb-1">' +
+    lima.map(function(x){ return figur(x, 'snap-center flex-none w-[86%]'); }).join('') +
+    '</div><div id="galeri-titik" class="flex justify-center gap-2 mt-4">' +
+    lima.map(function(_, i){ return '<span class="kabar-dot' + (i === 0 ? ' aktif' : '') + '"></span>'; }).join('') +
+    '</div></div>';
+  /* Desktop: kisi 6 foto seperti semula */
+  var desktop = '<div class="hidden md:grid md:grid-cols-3 gap-4">' +
+    semua.slice(0, 6).map(function(x){ return figur(x, ''); }).join('') + '</div>';
+  $('galeri-beranda').innerHTML = ponsel + desktop;
+  var geser = $('galeri-geser');
+  if (geser) {
+    geser.addEventListener('scroll', function(){
+      var kartu = geser.children[0];
+      if (!kartu) return;
+      var aktif = Math.round(geser.scrollLeft / (kartu.offsetWidth + 16));
+      document.querySelectorAll('#galeri-titik .kabar-dot').forEach(function(d, i){
+        d.classList.toggle('aktif', i === aktif);
+      });
+    }, { passive: true });
+  }
 }
 renderGaleriBeranda();
 
