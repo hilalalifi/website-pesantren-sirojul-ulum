@@ -92,6 +92,10 @@
   .chip-ujian{background:#FEF3C7;color:#92400E}
   .galeri-item{position:relative;overflow:hidden;border-radius:1rem;cursor:pointer;aspect-ratio:4/3}
   .galeri-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .kabar-scroll{scrollbar-width:none;-ms-overflow-style:none}
+  .kabar-scroll::-webkit-scrollbar{display:none}
+  .kabar-dot{width:.55rem;height:.55rem;border-radius:99px;background:#B9D2C7;transition:all .25s}
+  .kabar-dot.aktif{background:var(--hijau);width:1.4rem}
   .galeri-item:hover img{transform:scale(1.07)}
   .galeri-item figcaption{position:absolute;inset:auto 0 0 0;padding:.8rem 1rem;color:#fff;font-weight:700;font-size:.9rem;background:linear-gradient(transparent,rgba(10,53,40,.85))}
   .faq-jawaban{max-height:0;overflow:hidden;transition:max-height .3s ease}
@@ -248,14 +252,15 @@
   </div>
 
   <!-- Kabar Pesantren -->
-  <div class="mt-12">
-    <div class="flex items-end justify-between flex-wrap gap-2">
-      <h2 class="text-2xl sm:text-3xl font-bold text-hijau">Kabar Pesantren &amp; Kajian</h2>
-      <a href="#informasi" onclick="goPage('informasi')" class="font-bold text-hijau text-sm underline">Semua kabar &rarr;</a>
+  <div class="mt-12 bg-[#E9F2ED] rounded-3xl p-5 sm:p-8">
+    <div class="flex items-center justify-between gap-3">
+      <h2 class="flex items-center gap-3 text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#123B2E]">
+        <span class="inline-block w-1.5 h-7 sm:h-8 rounded-full bg-hijau"></span>Kabar Pesantren &amp; Kajian
+      </h2>
+      <a href="#informasi" onclick="goPage('informasi')" class="font-bold text-[#9A7418] text-sm sm:text-base whitespace-nowrap hover:underline">Lihat Semua &rarr;</a>
     </div>
-    <div class="garis-emas my-4"></div>
-    <div id="kabar-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      <div class="kartu p-5 skeleton h-48"></div><div class="kartu p-5 skeleton h-48"></div><div class="kartu p-5 skeleton h-48"></div>
+    <div id="kabar-list" class="mt-5">
+      <div class="kartu p-5 skeleton h-48"></div>
     </div>
   </div>
 

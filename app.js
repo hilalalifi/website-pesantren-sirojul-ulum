@@ -177,16 +177,99 @@ function kartuBerita(b, i){
       'onclick="bukaArtikel(' + i + ')">Baca Selengkapnya &rarr;</button>' : '') +
     '</div></article>';
 }
+function tanggalSingkat(t){
+  var map = { 'Januari':'Jan', 'Februari':'Feb', 'Maret':'Mar', 'April':'Apr', 'Mei':'Mei',
+    'Juni':'Jun', 'Juli':'Jul', 'Agustus':'Agu', 'September':'Sep', 'Oktober':'Okt',
+    'November':'Nov', 'Desember':'Des' };
+  return String(t || '').replace(/Januari|Februari|Maret|April|Juni|Juli|Agustus|September|Oktober|November|Desember/g,
+    function(m){ return map[m]; });
+}
+function ikonKalender(){
+  return '<svg class="w-4 h-4 flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
+}
+function gambarKabar(b, kelas){
+  var yid = youtubeId(b.media);
+  if (b.media && !yid) {
+    return '<img src="' + esc(b.media) + '" alt="' + esc(b.judul) + '" class="' + kelas + '" loading="lazy">';
+  }
+  return '<div class="' + kelas + ' bg-hijau flex items-center justify-center">' +
+    '<span class="font-arab text-2xl text-[#E7C766]">&#1587;&#1585;&#1575;&#1580; &#1575;&#1604;&#1593;&#1604;&#1608;&#1605;</span></div>';
+}
 function renderKabar(){
   var el = $('kabar-list');
-  var tiga = (DATA.berita || []).filter(function(b){ return b.kategori !== 'Galeri'; }).slice(0, 3);
-  if (!tiga.length) {
-    el.innerHTML = '<div class="kartu p-6 sm:col-span-2 lg:col-span-3 text-center text-slate-500">' +
+  var semua = DATA.berita || [];
+  var empat = semua.filter(function(b){ return b.kategori !== 'Galeri'; }).slice(0, 4);
+  if (!empat.length) {
+    el.innerHTML = '<div class="bg-white rounded-2xl p-6 text-center text-slate-500">' +
       '<p class="font-bold text-hijau">Belum ada kabar yang diterbitkan.</p>' +
       '<p class="text-sm mt-1">Kabar dan kegiatan terbaru pesantren akan tampil di halaman ini.</p></div>';
     return;
   }
-  el.innerHTML = tiga.map(function(b, i){ return kartuBerita(b, i); }).join('');
+  function idx(b){ return semua.indexOf(b); }
+  function tanggal(b){
+    return '<span class="inline-flex items-center gap-1.5 text-slate-500">' + ikonKalender() +
+      esc(tanggalSingkat(b.tanggal)) + '</span>';
+  }
+  function baca(b){
+    return b.isi ? '<span class="inline-flex items-center gap-2 font-bold text-[#9A7418]">Baca Selengkapnya <span aria-hidden="true">&rarr;</span></span>' : '';
+  }
+
+  /* --- Ponsel & tablet: kartu geser (carousel) dengan titik penanda --- */
+  var kartuPonsel = empat.map(function(b){
+    return '<article class="snap-center flex-none w-[94%] sm:w-[70%] bg-white rounded-2xl p-4 flex gap-4 cursor-pointer shadow-sm" onclick="bukaArtikel(' + idx(b) + ')">' +
+      gambarKabar(b, 'w-[38%] flex-none aspect-[4/5] object-cover rounded-xl') +
+      '<div class="min-w-0 flex flex-col">' +
+        '<div class="flex items-center gap-3 flex-wrap">' +
+          '<span class="bg-hijau text-white text-xs font-bold px-3 py-1 rounded-full">' + esc(b.kategori || 'Umum') + '</span>' +
+          '<span class="text-sm">' + tanggal(b) + '</span>' +
+        '</div>' +
+        '<h3 class="font-extrabold text-lg leading-snug text-[#123B2E] mt-2">' + esc(b.judul) + '</h3>' +
+        '<p class="text-sm text-slate-600 leading-relaxed mt-1 line-clamp-3">' + esc(b.ringkasan || '') + '</p>' +
+        '<div class="mt-auto pt-3">' + baca(b) + '</div>' +
+      '</div></article>';
+  }).join('');
+  var titik = empat.map(function(_, i){
+    return '<span class="kabar-dot' + (i === 0 ? ' aktif' : '') + '"></span>';
+  }).join('');
+  var ponsel = '<div class="lg:hidden">' +
+    '<div id="kabar-geser" class="kabar-scroll flex gap-4 overflow-x-auto snap-x snap-mandatory pb-1">' + kartuPonsel + '</div>' +
+    '<div id="kabar-titik" class="flex justify-center gap-2 mt-4">' + titik + '</div></div>';
+
+  /* --- Desktop: satu kabar utama besar + daftar kabar berikutnya --- */
+  var utama = empat[0];
+  var daftar = empat.slice(1).map(function(b){
+    return '<article class="flex gap-4 cursor-pointer group" onclick="bukaArtikel(' + idx(b) + ')">' +
+      gambarKabar(b, 'w-28 h-24 flex-none object-cover rounded-xl') +
+      '<div class="min-w-0">' +
+        '<div class="text-sm">' + tanggal(b) + '</div>' +
+        '<h3 class="font-extrabold leading-snug text-[#123B2E] mt-1 group-hover:text-hijau">' + esc(b.judul) + '</h3>' +
+      '</div></article>';
+  }).join('');
+  var desktop = '<div class="hidden lg:block bg-white rounded-2xl p-7 shadow-sm">' +
+    '<div class="grid grid-cols-5 gap-8">' +
+      '<article class="col-span-3 cursor-pointer group" onclick="bukaArtikel(' + idx(utama) + ')">' +
+        gambarKabar(utama, 'w-full aspect-[16/9] object-cover rounded-xl') +
+        '<div class="text-sm mt-4">' + tanggal(utama) + '</div>' +
+        '<h3 class="font-extrabold text-2xl leading-snug text-[#123B2E] mt-1 group-hover:text-hijau">' + esc(utama.judul) + '</h3>' +
+        '<p class="text-slate-600 leading-relaxed mt-2">' + esc(utama.ringkasan || '') + '</p>' +
+        '<div class="mt-4">' + baca(utama) + '</div>' +
+      '</article>' +
+      '<div class="col-span-2 flex flex-col gap-6">' + daftar + '</div>' +
+    '</div></div>';
+
+  el.innerHTML = ponsel + desktop;
+
+  var geser = $('kabar-geser');
+  if (geser) {
+    geser.addEventListener('scroll', function(){
+      var kartu = geser.children[0];
+      if (!kartu) return;
+      var langkah = kartu.offsetWidth + 16;
+      var aktif = Math.round(geser.scrollLeft / langkah);
+      var dots = document.querySelectorAll('#kabar-titik .kabar-dot');
+      dots.forEach(function(d, i){ d.classList.toggle('aktif', i === aktif); });
+    }, { passive: true });
+  }
 }
 function renderInfo(){
   var el = $('info-list');
