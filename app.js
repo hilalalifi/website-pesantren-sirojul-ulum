@@ -231,7 +231,7 @@ function renderKabar(){
   var titik = empat.map(function(_, i){
     return '<span class="kabar-dot' + (i === 0 ? ' aktif' : '') + '"></span>';
   }).join('');
-  var ponsel = '<div class="lg:hidden">' +
+  var ponsel = '<div class="md:hidden">' +
     '<div id="kabar-geser" class="kabar-scroll flex gap-4 overflow-x-auto snap-x snap-mandatory pb-1">' + kartuPonsel + '</div>' +
     '<div id="kabar-titik" class="flex justify-center gap-2 mt-4">' + titik + '</div></div>';
 
@@ -245,7 +245,7 @@ function renderKabar(){
         '<h3 class="font-extrabold leading-snug text-[#123B2E] mt-1 group-hover:text-hijau">' + esc(b.judul) + '</h3>' +
       '</div></article>';
   }).join('');
-  var desktop = '<div class="hidden lg:block bg-white rounded-2xl p-7 shadow-sm">' +
+  var desktop = '<div class="hidden md:block bg-white rounded-2xl p-7 shadow-sm">' +
     '<div class="grid grid-cols-5 gap-8">' +
       '<article class="col-span-3 cursor-pointer group" onclick="bukaArtikel(' + idx(utama) + ')">' +
         gambarKabar(utama, 'w-full aspect-[16/9] object-cover rounded-xl') +
