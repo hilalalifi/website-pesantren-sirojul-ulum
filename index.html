@@ -418,6 +418,7 @@
   </div>
 
   <div class="tab-panel mt-6 hidden" data-panel="psb-formulir">
+    <img src="https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/site-assets/berita/poster-ppdb-2027-2028.jpg" alt="Poster PPDB 2027/2028 Yayasan Darul Ilmi Sonokembang — Pondok Pesantren Sirojul Ulum As-Sarqowi, SMP, MA, Madin &amp; TPQ. Pendaftaran 1 Januari–31 Juli 2027." class="w-full max-w-md mx-auto rounded-2xl shadow-lg mb-6" loading="lazy">
     <form id="form-psb" class="kartu p-6" onsubmit="return kirimPSB(event)">
       <h2 class="text-2xl font-bold text-hijau">Formulir Pendaftaran Online</h2>
       <p class="text-sm text-slate-500 mt-1">Kolom bertanda <span class="text-red-600 font-bold">*</span> wajib diisi. Foto berkas otomatis dikompres di HP Anda sebelum dikirim.</p>
@@ -549,6 +550,9 @@
         <p class="text-sm text-slate-600 mt-1 leading-relaxed">Untuk pendaftaran, donasi, dan kerja sama, silakan hubungi panitia melalui WhatsApp. Pesan WhatsApp dapat dikirim kapan saja; akan kami balas pada jam layanan pesantren.</p>
         <a class="btn-emas inline-block font-bold px-6 py-3 rounded-full mt-4" href="https://wa.me/6282335356582?text=Assalamu%27alaikum%2C%20saya%20ingin%20bertanya%20tentang%20Pondok%20Pesantren%20Sirojul%20Ulum%20As-Sarqowi." target="_blank" rel="noopener">Chat WhatsApp Panitia</a>
       </div>
+      <a href="#psb" onclick="goPage('psb');bukaTab('psb','formulir')" class="block mt-4" aria-label="Poster PPDB 2027/2028 — ketuk untuk membuka formulir pendaftaran santri baru">
+        <img src="https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/site-assets/berita/poster-ppdb-2027-2028.jpg" alt="Poster PPDB 2027/2028 Yayasan Darul Ilmi Sonokembang — Pondok Pesantren Sirojul Ulum As-Sarqowi, SMP, MA, Madin &amp; TPQ. Pendaftaran 1 Januari–31 Juli 2027." class="w-full rounded-2xl shadow-lg" loading="lazy">
+      </a>
     </div>
   </div>
 </section>
@@ -670,6 +674,36 @@
 </div>
 
 <div id="toast" class="toast hidden no-print"></div>
+
+<!-- ===== POPUP: Poster PPDB 2027/2028 ===== -->
+<div id="popup-poster" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 no-print" style="background:rgba(10,30,22,.72);backdrop-filter:blur(2px)" role="dialog" aria-modal="true" aria-label="Poster PPDB 2027/2028">
+  <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full max-h-[94vh] overflow-y-auto p-3">
+    <img src="https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/site-assets/berita/poster-ppdb-2027-2028.jpg" alt="Poster PPDB 2027/2028 Yayasan Darul Ilmi Sonokembang — Pondok Pesantren Sirojul Ulum As-Sarqowi, SMP, MA, Madin &amp; TPQ. Pendaftaran 1 Januari–31 Juli 2027." class="w-full rounded-xl">
+    <div class="flex gap-2 mt-3">
+      <button class="btn-emas flex-1 font-bold px-4 py-3 rounded-full" onclick="tutupPopupPoster();goPage('psb');bukaTab('psb','formulir')">Daftar Santri Baru (PSB)</button>
+      <button class="font-bold px-5 py-3 rounded-full bg-slate-100 text-slate-700" onclick="tutupPopupPoster()">Tutup</button>
+    </div>
+  </div>
+</div>
+<script>
+function tutupPopupPoster(){
+  var p = document.getElementById('popup-poster');
+  p.classList.add('hidden'); p.classList.remove('flex');
+}
+(function(){
+  try {
+    if (sessionStorage.getItem('popup-poster-ppdb')) return;
+    sessionStorage.setItem('popup-poster-ppdb', '1');
+  } catch(e) {}
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      var p = document.getElementById('popup-poster');
+      p.classList.remove('hidden'); p.classList.add('flex');
+      p.addEventListener('click', function(ev){ if (ev.target === p) tutupPopupPoster(); });
+    }, 600);
+  });
+})();
+</script>
 
 <script src="config.js?v=20261223"></script>
 <script src="app.js?v=20261223d"></script>
